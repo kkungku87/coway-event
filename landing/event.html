@@ -1,0 +1,662 @@
+<title>코웨이 12월 연말 특가</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 레이아웃: 코웨이 하늘색 배너 → 혜택 → 빠른신청 → TOP3 → 카테고리 탭 목록 → 사은품 → FAQ → 마감 배너. 할인가만 코랄색으로 강조. 밝은 테마 하나로 고정 */
+:root{
+  color-scheme:light;
+  --grad-a:#5eaaf7; --grad-b:#3e8ef0; --blue:#3e8ef0; --blue-deep:#2a6fd6; --navy:#1b1c1f;
+  --ink:#1b1c1f; --label:#4a5568; --muted:#6b7480; --line:#e3ebf5; --pale:#e6f1fd; --pale2:#cfe3fb; --paper:#ffffff; --stage:#f3f7fc;
+  --card:linear-gradient(90deg,#ffffff,#e6f1fd); --shadow:0 8px 18px rgba(20,60,140,.12);
+  --sale:#ff5247; --sale-soft:#fff0ee; --gold:#ffe066;
+  --photo:linear-gradient(165deg,#e3efff 0%,#c9defb 100%); --lift:drop-shadow(0 10px 12px rgba(20,60,140,.22));
+  --font:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--font);word-break:keep-all;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:600px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;text-wrap:balance}
+
+/* 상단 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}
+.logo{font-weight:900;font-size:25px;letter-spacing:-1px;color:var(--blue);line-height:1}
+.top .tel{margin-left:auto;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+.top .go{border:0;border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:7px 14px}
+
+/* 메인배너 */
+.banner{position:relative;overflow:hidden;background:var(--grad-b)}
+/* 배너 전환: 겹쳐 두고 서서히 나타나고 사라짐 */
+.slides{display:grid}
+.slide{grid-area:1/1;min-width:0;position:relative;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s;padding-block:26px 46px;color:#fff;
+  background:radial-gradient(120% 80% at 85% 70%,rgba(255,255,255,.35),transparent 60%),linear-gradient(180deg,var(--grad-a) 0%,var(--grad-b) 100%)}
+.slide.ice{background:radial-gradient(120% 80% at 85% 70%,rgba(255,255,255,.35),transparent 60%),linear-gradient(180deg,#6cb8fa 0%,#3a7fe6 100%)}
+.slide.air{background:radial-gradient(120% 80% at 85% 70%,rgba(255,255,255,.35),transparent 60%),linear-gradient(180deg,#62c0f5 0%,#3e8ef0 100%)}
+.slide.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+/* ChatGPT가 만든 배너 이미지가 있으면 그림으로 표시 (글자는 화면 읽기용으로만 남김) */
+.slide.art{padding:0;background:var(--grad-b)}
+.slide.art img.full{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.slide.art .pill{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 포디움 배너: 위 글자, 아래 받침대 위 제품 (세로 약 640px) */
+.slide{padding-block:26px 40px}
+.slide .wrap{display:flex;flex-direction:column;min-height:574px}
+.slide .txt{min-width:0;position:relative;z-index:3}
+.slide .art{position:relative;flex:1;min-height:350px;margin-top:8px}
+.slide .glow{position:absolute;left:50%;top:6px;width:300px;height:300px;max-width:90%;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.75) 0%,rgba(255,255,255,.18) 55%,transparent 70%)}
+.slide .podium{position:absolute;left:50%;bottom:4px;width:250px;max-width:76%;transform:translateX(-50%)}
+.slide .podium .side{height:44px;border-radius:0 0 50% 50%/0 0 34px 34px;background:linear-gradient(90deg,#c4dbf8,#f4f9ff 45%,#b9d3f5);box-shadow:0 18px 26px rgba(10,40,100,.28)}
+.slide .podium .top{position:absolute;left:0;right:0;top:-26px;height:52px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff,#e4effd 70%);box-shadow:inset 0 -3px 0 rgba(120,160,220,.35)}
+.slide .hero{position:absolute;left:50%;bottom:32px;height:300px;width:240px;max-width:70%;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 14px 14px rgba(10,40,100,.25))}
+.slide .sticker{position:absolute;right:0;top:24px;width:96px;height:96px;border-radius:50%;background:var(--sale);color:#fff;display:grid;place-items:center;text-align:center;
+  font-weight:900;line-height:1.15;transform:rotate(10deg);box-shadow:0 10px 18px rgba(200,40,30,.35);border:3px solid #fff;z-index:2}
+.slide .sticker small{display:block;font-size:12px}
+.slide .sticker span{display:block;font-size:21px;letter-spacing:-.6px}
+.pill{display:inline-flex;gap:6px;align-items:center;background:#fff;color:var(--blue);border-radius:999px;font-size:12px;font-weight:700;padding:5px 12px}
+.pill b{color:var(--sale)}
+.slide h1,.slide h2.ttl{font-size:clamp(26px,7.4vw,38px);line-height:1.2;letter-spacing:-1.4px;font-weight:900;margin-top:12px}
+.slide .big{display:block;color:var(--gold)}
+.slide .was{margin-top:12px;font-size:13px;opacity:.9}
+.slide .was del{opacity:.85}
+.slide .now{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin-top:2px}
+.slide .now b{font-size:clamp(26px,7.6vw,42px);font-weight:900;letter-spacing:-1.5px;line-height:1.05;white-space:nowrap}
+.slide .now span{font-size:13px;font-weight:700}
+.slide .cond{margin-top:8px;font-size:11px;opacity:.9}
+.stage{position:relative;aspect-ratio:1;max-width:100%;border-radius:50%;background:radial-gradient(circle at 50% 38%,#eef6ff 0%,#cfe3fb 56%,rgba(207,227,251,0) 72%);display:grid;place-items:center}
+.stage img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(10,40,100,.28))}
+.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.5)}
+.dots button[aria-current="true"]{width:22px;background:#fff}
+
+/* 고객 혜택 (파란 섹션 + 그림 카드) */
+.perks{background:linear-gradient(180deg,var(--grad-a),var(--grad-b));padding-block:44px 40px;text-align:center}
+.perks .eyebrow{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:14px;border-radius:999px;padding:6px 18px}
+.perks h2{color:#fff;font-size:clamp(24px,6.6vw,30px);font-weight:900;letter-spacing:-1px;line-height:1.3;margin-top:12px}
+.perk-list{display:grid;gap:14px;margin-top:24px;text-align:left}
+.perk{display:grid;grid-template-columns:1fr 84px;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:20px 18px;box-shadow:var(--shadow)}
+.perk>div{min-width:0}
+.perk small{display:block;font-size:14px;font-weight:600;color:var(--label)}
+.perk strong{display:block;font-size:clamp(20px,5.8vw,24px);font-weight:900;color:var(--blue);letter-spacing:-.8px;line-height:1.3;margin-top:2px}
+.perk p{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+.perk .ico{width:84px;height:84px;border-radius:18px;background:#d9e8fb;display:grid;place-items:center}
+.perk .ico svg{width:56px;height:56px}
+
+/* 빠른 신청 */
+.quick{padding-block:20px 4px}
+.quick .wrap>div{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+.quick h2{font-size:19px;font-weight:900;letter-spacing:-.6px;color:var(--ink)}
+.quick p{margin:2px 0 10px;font-size:12px;color:var(--muted)}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qgrid .full{grid-column:1/-1}
+.field-in{width:100%;border:1px solid #cfe3f1;border-radius:10px;padding:12px;background:#fff;font-size:16px}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted)}
+.agree input{margin-top:3px;accent-color:var(--blue)}
+.err{color:var(--sale);font-size:12px;font-weight:700;min-height:1em;margin:0}
+.btn{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:900;font-size:16px;padding:14px 16px;width:100%}
+.btn.sale{background:var(--sale)}
+
+/* 섹션 공통 */
+.sec{padding-block:30px 8px}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:10px}
+.sec h2{font-size:22px;font-weight:900;letter-spacing:-.8px;color:var(--navy)}
+.sec .sub{margin:4px 0 0;font-size:13px;color:var(--muted)}
+
+/* TOP3 */
+.top3{display:grid;gap:10px;margin-top:14px}
+.hot{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center;background:var(--card);border:2px solid transparent;border-radius:18px;box-shadow:var(--shadow);padding:12px;position:relative}
+.hot:first-child{border-color:var(--sale)}
+.rank{position:absolute;z-index:2;left:22px;top:22px;background:var(--ink);color:#fff;font-weight:900;font-size:11px;letter-spacing:.02em;border-radius:999px;padding:3px 10px}
+.hot:first-child .rank{background:var(--sale)}
+.hot{align-items:stretch}
+.hot .ph{min-height:170px;background:var(--photo);border-radius:16px;position:relative;overflow:hidden}
+.hot .ph img{position:absolute;inset:34px 10px 10px;width:calc(100% - 20px);height:calc(100% - 44px);object-fit:contain;filter:var(--lift)}
+.hot .hinfo{min-width:0;align-self:center}
+.hot.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(62,142,240,.25),var(--shadow)}
+.hot .chk{position:absolute;right:8px;bottom:8px;z-index:2;background:var(--blue);color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px}
+.hacts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hb{min-height:44px;border-radius:12px;border:1.5px solid var(--pale2);background:#fff;color:var(--blue);font-size:14px;font-weight:700}
+.hb.pick{background:var(--blue);border-color:var(--blue);color:#fff}
+.hb.pick.on{background:#fff;color:var(--blue);border-color:var(--blue)}
+.hpanel{grid-column:1/-1;display:grid;gap:12px;background:#fff;border-radius:14px;padding:14px}
+.hpanel .seg button{min-height:40px;flex:1 1 auto}
+.hot h3{font-size:16px;font-weight:700;letter-spacing:-.5px;line-height:1.35}
+.hot .p{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:2px}
+.hot .p del{font-size:12px;color:var(--muted)}
+.hot .p b{font-size:22px;font-weight:900;color:var(--sale);letter-spacing:-.6px}
+.save{display:inline-block;margin-top:6px;background:var(--sale-soft);color:var(--sale);font-weight:900;font-size:12px;border-radius:6px;padding:3px 8px}
+.hot .mini{margin-top:8px;border:0;background:none;padding:0;color:var(--blue);font-weight:700;font-size:13px}
+
+/* 카테고리 탭 */
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 51px);z-index:7;background:var(--paper);border-bottom:1px solid var(--line);margin-top:14px}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button span{font-weight:400;margin-left:2px}
+
+/* 상품 목록 */
+.list{border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)}
+/* 사진은 카드 높이만큼 세로로 늘어나 글자 옆 빈 공간을 채움 */
+.row{display:grid;grid-template-columns:42% 1fr;gap:14px;padding-block:16px;align-items:stretch}
+.pic{min-height:170px;background:var(--photo);border-radius:18px;position:relative;overflow:hidden}
+.pic img{position:absolute;inset:34px 12px 12px;width:calc(100% - 24px);height:calc(100% - 46px);object-fit:contain;filter:var(--lift)}
+.pic .none{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center;line-height:1.3}
+.flag{position:absolute;z-index:1;left:10px;top:10px;font-size:11px;font-weight:900;color:#fff;background:var(--ink);border-radius:999px;padding:3px 10px}
+.flag em{font-style:normal;color:var(--gold)}
+/* 가로로 긴 제품(매트리스)은 사진을 카드 폭 전체로 */
+.item.wide .row{grid-template-columns:1fr;gap:12px}
+.item.wide .pic{min-height:0;aspect-ratio:16/9}
+.item.wide .pic img{inset:30px 14px 16px;width:calc(100% - 28px);height:calc(100% - 46px)}
+.flag.blue{background:var(--blue)}
+.info{min-width:0;flex:1}
+.code{font-size:11px;color:var(--muted)}
+.info h3{font-size:16px;font-weight:700;letter-spacing:-.5px;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 6px}
+.tag{font-size:10.5px;font-weight:500;border-radius:4px;padding:1px 6px;background:var(--pale);color:var(--blue)}
+.tag.hot2{background:#fff1ec;color:#c2452a}
+.tag.ice{background:#e3f7f4;color:#0f6d62}
+.tag.bonus{background:#fff7d6;color:#8a6400}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.price del{font-size:12px;color:var(--muted)}
+.price .now{font-size:21px;font-weight:900;color:var(--sale);letter-spacing:-.5px}
+.price .now.plain{color:var(--navy)}
+.price .when{font-size:12px;font-weight:700;color:var(--sale)}
+.after{font-size:12px;color:var(--muted)}
+.toggle{margin-top:6px;border:0;background:none;padding:4px 0;font-size:13px;font-weight:700;color:var(--blue)}
+.panel{background:var(--pale);border-radius:12px;padding:14px;margin-bottom:16px;display:grid;gap:12px}
+.fld{display:grid;gap:6px}
+.fld .lab{font-size:12px;font-weight:700;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid #cfe3f1;background:#fff;border-radius:8px;padding:7px 11px;font-size:13px;min-width:52px}
+.seg button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:700}
+.quote{background:#fff;border-radius:10px;padding:10px 12px;font-size:13px}
+.quote dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.quote dt{color:var(--muted)}
+.quote dd{margin:0;text-align:right;font-weight:500}
+.quote dd.big{color:var(--sale);font-weight:900;font-size:16px}
+
+/* 함께하면 */
+.combo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.combo div{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px 14px;min-width:0}
+.combo b{display:block;font-size:22px;font-weight:900;color:var(--blue);letter-spacing:-.6px}
+.combo span{font-size:12px;color:var(--muted)}
+
+/* 사은품 */
+/* 사은품: 선물상자 언박싱 (시안 A) */
+.gift{margin-top:30px;background:linear-gradient(180deg,#f4f9ff 0%,#e6f1fd 100%);padding-bottom:28px}
+.g-top{position:relative;padding-block:30px 110px;background:linear-gradient(180deg,var(--grad-a),var(--grad-b));color:#fff;text-align:center;overflow:hidden}
+.g-top::before{content:"";position:absolute;left:50%;top:0;height:58px;width:28px;transform:translateX(-50%);background:linear-gradient(90deg,#ff6b6b,#ff5247 50%,#e03f36)}
+.g-top::after{content:"";position:absolute;left:0;right:0;bottom:62px;height:20px;background:linear-gradient(180deg,#ff6b6b,#e03f36);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.g-top .wrap{position:relative;z-index:1}
+.g-bow{width:74px;height:46px;margin:0 auto -4px;position:relative}
+.g-bow i{position:absolute;top:6px;width:36px;height:32px;border-radius:50%/60% 60% 40% 40%;border:9px solid #ff5247}
+.g-bow i:first-child{left:0;transform:rotate(-24deg)}
+.g-bow i:last-child{right:0;transform:rotate(24deg)}
+.g-tag{display:inline-block;background:#fff;color:var(--blue);font-weight:900;font-size:13px;border-radius:999px;padding:5px 14px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.g-top h2{margin-top:16px;color:#fff;font-size:clamp(25px,7vw,30px);line-height:1.28;font-weight:900;letter-spacing:-1px;text-shadow:0 2px 0 rgba(0,0,0,.08)}
+.g-top h2 em{font-style:normal;color:var(--gold)}
+.g-best{margin-top:-58px;position:relative;z-index:2;background:#fff;border-radius:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:46% 1fr;gap:12px;padding:14px;align-items:center}
+.g-best img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.g-best>div{min-width:0}
+.g-best .badge{display:inline-block;background:var(--sale);color:#fff;font-weight:900;font-size:11px;letter-spacing:.06em;border-radius:6px;padding:2px 8px}
+.g-best strong{display:block;margin-top:6px;font-size:19px;line-height:1.3;letter-spacing:-.5px}
+.g-best p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.g-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.g-grid li{min-width:0;background:#fff;border-radius:18px;padding:8px 8px 10px;box-shadow:0 4px 12px rgba(20,60,140,.08)}
+.g-grid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.g-grid span{display:block;margin-top:7px;font-size:10.5px;font-weight:700;color:var(--blue)}
+.g-grid b{display:block;font-size:13px;line-height:1.35;letter-spacing:-.3px}
+.g-more{margin-top:12px;text-align:center;font-size:13px;font-weight:700;color:var(--blue-deep);background:#fff;border:1.5px dashed var(--pale2);border-radius:14px;padding:11px}
+.g-flow{display:flex;align-items:flex-start;justify-content:space-between;margin:22px 6px 0;padding:0;list-style:none;position:relative}
+.g-flow::before{content:"";position:absolute;left:16%;right:16%;top:17px;height:3px;background:var(--pale2);border-radius:3px}
+.g-flow li{position:relative;text-align:center;flex:1}
+.g-flow i{display:grid;place-items:center;width:36px;height:36px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid var(--blue);font-style:normal;font-weight:900;color:var(--blue)}
+.g-flow li:last-child i{background:var(--blue);color:#fff}
+.g-flow span{display:block;margin-top:6px;font-size:12px;font-weight:700}
+.gift .btn{margin-top:20px;box-shadow:0 8px 18px rgba(255,82,71,.28)}
+.g-note{margin:12px 2px 0;font-size:11px;color:var(--muted);line-height:1.7}
+
+/* 진행·FAQ */
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps li{background:var(--pale);border-radius:12px;padding:12px 10px;min-width:0}
+.steps .n{font-size:11px;font-weight:900;color:var(--blue)}
+.steps b{display:block;font-size:14px;color:var(--navy)}
+.steps span{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.faq{margin-top:12px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;padding-block:13px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:12px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 14px;font-size:13px;color:var(--muted)}
+
+/* 마감 배너 */
+.last{margin-top:28px;background:linear-gradient(180deg,var(--grad-a),var(--grad-b));color:#fff;padding-block:30px}
+.last h2{color:#fff;font-size:24px;font-weight:900;letter-spacing:-.8px}
+.last h2 b{color:var(--gold)}
+.last p{margin:6px 0 14px;font-size:13px;opacity:.85}
+.last-alt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.last-alt a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:12px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.6);color:#fff;font-size:13px;font-weight:700;text-decoration:none;padding:6px 8px;text-align:center;flex-wrap:wrap}
+.last-alt a b{font-weight:900}
+.last-alt a.k{background:#fee500;border-color:#fee500;color:#3a1d1d}
+.last-alt svg{width:18px;height:18px;flex:none}
+.hours{margin:10px 0 0!important;font-size:12px;opacity:.85;text-align:center}
+.fine{font-size:11.5px;color:var(--muted);line-height:1.75;padding-block:18px 0}
+.memo{margin-top:12px;border:1px dashed #c9d6e0;border-radius:10px;padding:12px 14px;font-size:12px;color:var(--muted)}
+.memo b{color:var(--ink)}
+footer{background:var(--stage);margin-top:20px;padding-block:20px calc(130px + env(safe-area-inset-bottom,0px));font-size:11.5px;color:var(--muted);line-height:1.8}
+footer b{color:var(--ink)}
+
+/* 하단 고정 바 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(11,47,85,.12);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dock-in{max-width:600px;margin:0 auto;display:grid;gap:8px}
+.dock .pick{min-width:0;font-size:12px;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .pick b{color:var(--navy);font-size:12.5px;margin-right:6px}
+.dock .pick .d{color:var(--sale);font-weight:900}
+.dock-btns{display:grid;grid-template-columns:58px 58px 1fr;gap:8px}
+.qb{display:grid;place-items:center;align-content:center;gap:1px;border-radius:12px;text-decoration:none;font-size:11px;font-weight:700;min-height:50px}
+.qb svg{width:20px;height:20px}
+.qb.tel{background:var(--pale);color:var(--blue)}
+.qb.kakao{background:#fee500;color:#3a1d1d}
+.dock .btn{padding:13px 12px;font-size:16px}
+
+/* 신청 시트 */
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(9,26,44,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{background:#fff;width:100%;max-width:600px;max-height:92dvh;overflow:auto;border-radius:18px 18px 0 0;
+  padding:18px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+.sheet .head{display:flex;justify-content:space-between;align-items:center}
+.sheet h2{font-size:19px;font-weight:900;color:var(--navy)}
+.x{border:0;background:none;color:var(--muted);padding:6px}
+.chosen{background:var(--pale);border-radius:12px;padding:12px 14px;font-size:13px}
+.chosen b{font-size:15px;color:var(--navy)}
+.chosen .p{color:var(--sale);font-weight:900}
+form{display:grid;gap:10px}
+form label.l{display:grid;gap:5px;font-size:13px;font-weight:700}
+.terms{font-size:12px;color:var(--muted);background:var(--stage);border-radius:8px;padding:10px 12px;margin:0}
+.payload{font-size:12px;background:var(--stage);border-radius:10px;padding:12px;overflow-x:auto}
+.payload dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
+.payload dt{color:var(--muted);white-space:nowrap}
+.payload dd{margin:0}
+@media (max-width:360px){.row,.hot{grid-template-columns:38% 1fr}.pic{min-height:150px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <span class="logo">coway</span>
+  <a class="tel num" href="tel:18338832">1833-8832</a>
+  <button class="go" type="button" data-open-sheet>상담신청</button>
+</div></header>
+
+<section class="banner" aria-label="12월 프로모션" aria-roledescription="carousel">
+  <div class="slides" id="slides"></div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section class="quick"><div class="wrap"><div>
+  <h2>30초 상담 신청</h2>
+  <p>남겨주시면 12월 혜택이 적용된 견적으로 연락드려요. 신청만으로 가입·결제되지 않아요.</p>
+  <form id="quickForm" novalidate>
+    <div class="qgrid">
+      <input class="hp" id="qHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="field-in" id="qName" type="text" autocomplete="name" placeholder="이름" aria-label="이름">
+      <input class="field-in" id="qTel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="연락처" aria-label="연락처">
+      <select class="field-in full" id="qModel" aria-label="관심 제품"></select>
+      <label class="agree full" for="qAgree"><input id="qAgree" type="checkbox"> <span>개인정보 수집·이용 동의 (필수) · 이름, 연락처를 렌탈 상담 목적으로 상담 종료 후 1년간 보관합니다.</span></label>
+      <p class="err full" id="qErr" role="alert"></p>
+      <button class="btn sale full" type="submit">12월 특가로 상담받기</button>
+    </div>
+  </form>
+</div></div></section>
+
+<section class="perks" aria-labelledby="perksTitle"><div class="wrap">
+  <span class="eyebrow">코웨이 12월 혜택은 다릅니다</span>
+  <h2 id="perksTitle">고객님께 드리는<br>특별한 혜택!</h2>
+  <div class="perk-list">
+    <article class="perk"><div><small>렌탈료 할인</small><strong>최대 15개월 할인</strong>
+      <p>※ 아이콘 정수기·공기청정기·비데 월 1만원, 얼음정수기 반값<br>※ 신규 고객 3개월 추가 포함 · 모델별 할인 개월 상이</p></div>
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="gTag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#f5a623"/></linearGradient></defs>
+        <path d="M30 8h20a6 6 0 0 1 6 6v20L32 58a4 4 0 0 1-5.7 0L6 37.7a4 4 0 0 1 0-5.7Z" fill="#d98a12" transform="translate(1.5 2)"/>
+        <path d="M30 8h20a6 6 0 0 1 6 6v20L32 58a4 4 0 0 1-5.7 0L6 37.7a4 4 0 0 1 0-5.7Z" fill="url(#gTag)"/>
+        <circle cx="46" cy="18" r="4.5" fill="#fff"/><circle cx="46" cy="18" r="2.2" fill="#d98a12"/>
+        <text x="27" y="41" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(-45 27 36)" font-family="Arial,sans-serif">%</text></svg></div></article>
+    <article class="perk"><div><small>특별 사은품</small><strong>사은품 100% 증정</strong>
+      <p>※ 렌탈 고객 전원 · 제품별 사은품 상이<br>※ 상담 때 원하는 사은품 1가지 선택</p></div>
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf4d"/><stop offset="1" stop-color="#f2a81d"/></linearGradient><linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe07a"/><stop offset="1" stop-color="#f7b733"/></linearGradient></defs>
+        <rect x="11" y="28" width="42" height="28" rx="3" fill="url(#gBox)"/><rect x="11" y="28" width="42" height="5" fill="#e0951a" opacity=".5"/>
+        <rect x="8" y="20" width="48" height="11" rx="3" fill="url(#gLid)"/>
+        <rect x="28" y="20" width="8" height="36" fill="#e5384a"/><rect x="28" y="20" width="3" height="36" fill="#ff6b7a"/>
+        <path d="M32 20c-4-8-14-11-15-5-1 5 9 6 15 5Z" fill="#e5384a"/><path d="M32 20c4-8 14-11 15-5 1 5-9 6-15 5Z" fill="#cf2a3c"/><circle cx="32" cy="20" r="3.5" fill="#b81f30"/></svg></div></article>
+    <article class="perk"><div><small>타사 보상</small><strong>타사 제품 교체 보상</strong>
+      <p>※ 타사 정수기·공기청정기·비데·안마의자 보상<br>※ 모델별 보상 조건 상이, 다른 할인과 중복 제한</p></div>
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="gSw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd38d"/><stop offset="1" stop-color="#1fa463"/></linearGradient></defs>
+        <circle cx="32" cy="33" r="24" fill="#178a53"/><circle cx="32" cy="31" r="24" fill="url(#gSw)"/>
+        <path d="M20 26h20l-5-5M44 36H24l5 5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></article>
+    <article class="perk"><div><small>배송 · 설치</small><strong>본사 직배송 · 설치</strong>
+      <p>※ 코웨이 본사 전문 기사가 배송부터 설치까지<br>※ 설치 후 관리 주기에 맞춰 코디 방문(방문관리)</p></div>
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="gTr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb2ff"/><stop offset="1" stop-color="#2f7fe6"/></linearGradient></defs>
+        <rect x="5" y="17" width="34" height="27" rx="3" fill="url(#gTr)"/><rect x="5" y="17" width="34" height="5" rx="2" fill="#9cc9ff"/>
+        <path d="M39 26h10l8 9v9H39Z" fill="#2a6fd6"/><path d="M42 29h6l5 6H42Z" fill="#cfe5ff"/>
+        <circle cx="16" cy="47" r="6" fill="#273142"/><circle cx="16" cy="47" r="2.5" fill="#c9d3e0"/><circle cx="48" cy="47" r="6" fill="#273142"/><circle cx="48" cy="47" r="2.5" fill="#c9d3e0"/></svg></div></article>
+    <article class="perk"><div><small>제휴카드 할인</small><strong>월 최대 3만원 추가 할인</strong>
+      <p>※ 코웨이 제휴카드로 렌탈료 자동이체 시<br>※ 카드사 전월 실적 조건 · 자세한 내용은 각 카드사 확인</p></div>
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="gCd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ec8f2"/><stop offset="1" stop-color="#2b8fd9"/></linearGradient></defs>
+        <rect x="8" y="17" width="50" height="34" rx="5" fill="#1f6fb5" transform="translate(1.5 2)"/><rect x="8" y="17" width="50" height="34" rx="5" fill="url(#gCd)"/>
+        <rect x="8" y="24" width="50" height="6" fill="#16507f"/><rect x="14" y="36" width="10" height="7" rx="1.5" fill="#ffd45e"/>
+        <rect x="30" y="41" width="20" height="3" rx="1.5" fill="#fff" opacity=".8"/></svg></div></article>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-h"><div><h2>이달의 특가 TOP 3</h2><p class="sub">할인 기간 동안 아끼는 금액을 계산했어요 (7년 약정 기준)</p></div></div>
+  <div class="top3" id="top3"></div>
+</div></section>
+
+<section class="sec" id="products"><div class="wrap">
+  <h2>제품별 12월 렌탈료</h2>
+  <p class="sub">약정과 관리 방식을 바꾸면 요금이 바로 계산됩니다.</p>
+</div>
+  <nav class="tabs" aria-label="카테고리"><div class="wrap" id="tabs"></div></nav>
+  <div class="wrap"><div class="list" id="list"></div></div>
+</section>
+
+<section class="gift" aria-labelledby="giftTitle">
+  <div class="g-top"><div class="wrap">
+    <div class="g-bow" aria-hidden="true"><i></i><i></i></div>
+    <span class="g-tag">렌탈 고객 100% 증정</span>
+    <h2 id="giftTitle">렌탈만 해도<br><em>선물이 따라와요</em></h2>
+  </div></div>
+  <div class="wrap">
+    <div class="g-best">
+      <img src="img/g-nespresso.jpg" alt="네스프레소 버츄오 플러스" loading="lazy">
+      <div><span class="badge">추천</span><strong>네스프레소<br>버츄오 플러스</strong><p>이번 달 추천 사은품</p></div>
+    </div>
+    <ul class="g-grid">
+      <li><img src="img/g-cuckoo.jpg" alt="" loading="lazy"><span>주방</span><b>쿠쿠 6인용 압력밥솥</b></li>
+      <li><img src="img/g-airfryer.jpg" alt="" loading="lazy"><span>주방</span><b>롯데 15L 에어프라이어</b></li>
+      <li><img src="img/g-samsung.jpg" alt="" loading="lazy"><span>주방</span><b>삼성 그릴프라이 전자레인지</b></li>
+      <li><img src="img/g-robot.jpg" alt="" loading="lazy"><span>생활</span><b>기펠 로봇청소기</b></li>
+      <li><img src="img/g-tefal.jpg" alt="" loading="lazy"><span>주방</span><b>테팔 매직핸즈 9p</b></li>
+      <li><img src="img/g-blanket.jpg" alt="" loading="lazy"><span>생활</span><b>알레르망 차렵이불</b></li>
+    </ul>
+    <p class="g-more">+ 하임셰프 식기건조기 외 70여 가지 더 있어요</p>
+    <ol class="g-flow" aria-label="사은품 받는 순서">
+      <li><i>1</i><span>상담 신청</span></li>
+      <li><i>2</i><span>렌탈 설치</span></li>
+      <li><i>3</i><span>사은품 선택</span></li>
+    </ol>
+    <button class="btn sale" type="button" data-open-sheet>사은품 고르고 상담받기</button>
+    <p class="g-note">※ 사은품은 1가지만 고를 수 있으며, 제품별로 고를 수 있는 목록이 다릅니다.<br>※ 사은품은 순차 배송되며 구성은 시기에 따라 바뀔 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap">
+  <h2>신청하면 이렇게 진행돼요</h2>
+  <ol class="steps">
+    <li><span class="n">STEP 1</span><b>상담 신청</b><span>이름·연락처만 남겨주세요</span></li>
+    <li><span class="n">STEP 2</span><b>전화 상담</b><span>고른 조건 그대로 확인해요</span></li>
+    <li><span class="n">STEP 3</span><b>설치</b><span>원하는 날 본사 기사가 방문해요</span></li>
+  </ol>
+  <div class="faq">
+    <details><summary>할인 기간이 끝나면 얼마를 내나요?</summary><p>할인 개월이 끝난 다음 달부터 제품 카드의 ‘이후 월 요금’이 청구됩니다. 약정 기간과 관리 방식에 따라 달라요.</p></details>
+    <details><summary>‘최대 15개월’은 누구에게 적용되나요?</summary><p>정수기 7년 약정은 12개월 할인이 기본이고, 최근 6개월 안에 코웨이 관리 계정이 없는 신규 고객은 3개월이 더해져 최대 15개월입니다.</p></details>
+    <details><summary>자가관리와 방문관리는 무엇이 다른가요?</summary><p>자가관리는 교체 필터를 정기 배송받아 직접 바꾸는 방식이고, 방문관리는 정해진 주기마다 코웨이 코디가 방문해 관리해 드립니다.</p></details>
+    <details><summary>약정 중에 해지할 수 있나요?</summary><p>약정 기간이 의무사용기간이며, 기간 안에 해지하면 위약금이 발생합니다. 금액은 상담 때 정확히 안내해 드려요.</p></details>
+  </div>
+</div></section>
+
+<section class="last"><div class="wrap">
+  <h2>12월 연말 특가 <b id="lastD">D-0</b></h2>
+  <p>12월 31일 신청분까지 적용됩니다. 프로모션은 조기 종료될 수 있어요.</p>
+  <button class="btn sale" type="button" data-open-sheet>지금 특가로 상담받기</button>
+  <div class="last-alt">
+    <a href="tel:18338832"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" fill="currentColor"/></svg>전화 상담 <b class="num">1833-8832</b></a>
+    <a class="k" href="https://pf.kakao.com/_zwxfnb/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3Z" fill="currentColor"/></svg>카카오톡 상담</a>
+  </div>
+  <p class="hours">전화 평일 09:00~18:00 · 카카오톡 24시간 접수</p>
+</div></section>
+
+<div class="wrap">
+  <p class="fine">· 표시 요금은 신규 렌탈 약정할인가(VAT 포함) 기준입니다. 할인 개월은 3년 3개월, 5년 6개월, 6년 9개월, 7년 12개월입니다. 스위치 정수기는 약정과 관계없이 3개월 반값입니다.<br>· 동시구매·결합 할인은 프로모션 기간이 끝난 뒤 적용되며, 타사보상·사업자 할인과 중복되지 않을 수 있습니다.<br>· 제휴카드 할인은 카드사 전월 실적에 따라 달라져 표시 요금에 넣지 않았습니다.</p>
+  <div class="memo"><b>시안 메모 (내부용, 운영 시 삭제)</b><br>요금: 2026년 12월 파트너 요금표 약정할인가. 할인 방식: 11월 코웨이 렌탈료 + cowaysmart.kr 표시 기준. 카페 얼음정수기·매트리스·안마의자는 12월 할인 조건이 자료에 없어 약정할인가만 표시. 제품 사진은 sail.cowaymall.co.kr 원본, 사은품 사진은 코웨이몰(cowaysmart.co.kr) 목록에서 8개. 신청은 시연만 되고 전송되지 않습니다.</div>
+</div>
+
+<footer><div class="wrap">
+  <b>(주)스마트엠제이</b> · 코웨이 렌탈 판매점<br>
+  대표 경민재 · 사업자등록번호 624-81-02782 · 통신판매업 2022-인천중구-0612<br>
+  인천광역시 중구 하늘달빛로 80, LS 701호 · 대표번호 1833-8832 · skyrental88@naver.com<br>
+  <a href="/terms" style="color:inherit">이용약관</a> · <a href="/privacy" style="color:inherit"><b>개인정보처리방침</b></a>
+</div></footer>
+
+<div class="dock"><div class="dock-in">
+  <div class="pick" id="dockPick"></div>
+  <div class="dock-btns">
+    <a class="qb tel" href="tel:18338832" aria-label="전화 상담 1833-8832">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" fill="currentColor"/></svg><span>전화</span></a>
+    <a class="qb kakao" href="https://pf.kakao.com/_zwxfnb/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담 (새 창)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3Z" fill="currentColor"/></svg><span>카톡</span></a>
+    <button class="btn sale" type="button" data-open-sheet>무료 상담 신청</button>
+  </div>
+</div></div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="box" id="sheetBox"></div></div>
+
+<script src="data/products.js"></script>
+<script>
+/* 제품·요금 데이터와 금액 계산은 data/products.js 한 곳에서 관리 (서버도 같은 파일로 금액을 다시 계산해 저장) */
+const D = window.PRODUCT_DATA;
+const DEADLINE = new Date(D.deadline), CARE = D.care, CATS = D.cats, MODELS = D.models, BANNERS = D.banners;
+const won = D.won, quote = D.quote;
+function yearsOf(t){ return [...new Set(Object.values(t.care).flatMap(o=>Object.keys(o).map(Number)))].sort((a,b)=>a-b); }
+function caresOf(t, y){ return Object.keys(CARE).filter(c=>t.care[c] && t.care[c][y]!=null); }
+function bestState(m){ /* 가장 긴 약정 + 가장 낮은 요금 조합을 기본값으로 */
+  const t = m.types[0], y = Math.max(...yearsOf(t));
+  const c = caresOf(t,y).sort((a,b)=>t.care[a][y]-t.care[b][y])[0];
+  return {type:0, years:y, care:c};
+}
+const state = Object.fromEntries(MODELS.map(m=>[m.id, bestState(m)]));
+const byId = id => MODELS.find(m=>m.id===id);
+let cat = 'water', open = null, picked = null, openTop = null;
+
+/* ───────── 화면 그리기 ───────── */
+function dday(){ const d = Math.ceil((DEADLINE - new Date())/864e5); return d>0 ? `D-${d}` : '마감'; }
+function img(src, alt){ return src ? `<img src="${src}" alt="${alt}" loading="lazy">` : `<span class="none">사진<br>준비 중</span>`; }
+
+function renderBanners(){
+  const list = BANNERS.map(b=>{ const q = quote(byId(b.model), state[b.model]);
+    if(b.art) return `<div class="slide art" role="group" aria-roledescription="slide">
+      <img class="full" src="${b.art}" alt="">
+      <span class="pill">${b.eyebrow} <b class="num">${dday()}</b></span>
+      <div class="sr"><h2 class="ttl">${b.title.replace(/<[^>]+>/g,' ')}</h2> ${q.model} 월 ${won(q.after)}에서 ${q.months}개월간 월 ${won(q.promo)}.</div></div>`;
+    return `<div class="slide ${b.cls}" role="group" aria-roledescription="slide"><div class="wrap">
+      <div class="txt"><span class="pill">${b.eyebrow} <b class="num">${dday()}</b></span>
+        <h2 class="ttl">${b.title}</h2>
+        <div class="was num">${q.model} <del>월 ${won(q.after)}</del></div>
+        <div class="now num"><b>월 ${won(q.promo)}</b><span>${q.months}개월</span></div></div>
+      <div class="art" aria-hidden="true"><div class="glow"></div>
+        <div class="podium"><div class="top"></div><div class="side"></div></div>
+        <img class="hero" src="${q.img}" alt="">
+        <div class="sticker"><div>${b.sticker}</div></div></div></div></div>`; });
+  document.getElementById('slides').innerHTML = list.join('');
+  document.getElementById('dots').innerHTML = BANNERS.map((b,i)=>`<button type="button" aria-label="${i+1}번째 배너" data-slide="${i}"></button>`).join('');
+  const first = document.querySelector('.slide h2'); if(first){ const h1=document.createElement('h1'); h1.className='ttl'; h1.innerHTML=first.innerHTML; first.replaceWith(h1); }
+}
+let slideIdx = 0, timer = null;
+function go(i){ slideIdx = (i+BANNERS.length)%BANNERS.length;
+  document.querySelectorAll('.slide').forEach((s,k)=>{ s.classList.toggle('on', k===slideIdx); s.setAttribute('aria-hidden', String(k!==slideIdx)); });
+  document.querySelectorAll('#dots button').forEach((d,k)=>d.setAttribute('aria-current', String(k===slideIdx))); }
+function auto(){ clearInterval(timer); if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(()=>{ if(!document.hidden) go(slideIdx+1); }, 5000); }
+
+function renderTop3(){
+  document.getElementById('top3').innerHTML = MODELS.filter(m=>m.top).sort((a,b)=>a.top-b.top).map(m=>{
+    const s = state[m.id], t = m.types[s.type], q = quote(m, s), isOpen = openTop===m.id, isSel = picked===m.id;
+    return `<article class="hot${isSel?' sel':''}"><span class="rank">BEST 0${m.top}</span>
+      <div class="ph">${img(q.img,q.model)}${isSel?'<span class="chk" aria-hidden="true">✓ 선택됨</span>':''}</div>
+      <div class="hinfo"><h3>${q.model}</h3>
+        <div class="p num"><del>월 ${won(q.after)}</del><b>월 ${won(q.promo)}</b></div>
+        <div class="after num">처음 ${q.months}개월 · ${q.years}년 · ${q.care}</div>
+        <span class="save num">${q.months}개월간 ${won(q.save)} 절약</span></div>
+      <div class="hacts">
+        <button class="hb" type="button" data-topopen="${m.id}" aria-expanded="${isOpen}">${isOpen?'조건 닫기 ⌃':'약정·관리 바꾸기 ⌄'}</button>
+        <button class="hb pick${isSel?' on':''}" type="button" data-select="${m.id}" aria-pressed="${isSel}">${isSel?'✓ 선택한 제품':'이 제품 선택'}</button>
+      </div>
+      ${isOpen?`<div class="hpanel">
+        ${m.types.length>1?`<div class="fld"><span class="lab">기능</span>${seg(m.id,'type',m.types.map((x,i)=>({v:i,l:x.label})),s.type)}</div>`:''}
+        <div class="fld"><span class="lab">약정 기간</span>${seg(m.id,'years',yearsOf(t).map(y=>({v:y,l:y+'년'})),s.years)}</div>
+        <div class="fld"><span class="lab">관리 방식</span>${seg(m.id,'care',caresOf(t,s.years).map(c=>({v:c,l:CARE[c]})),s.care)}</div>
+        <button class="btn sale" type="button" data-apply="${m.id}">이 조건으로 상담 신청</button></div>`:''}
+    </article>`; }).join('');
+}
+function renderTabs(){
+  document.getElementById('tabs').innerHTML = CATS.map(c=>`<button type="button" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.name}<span>${MODELS.filter(m=>m.cat===c.id).length}</span></button>`).join('');
+}
+function tags(t, m){ return t.fn.map(f=>`<span class="tag ${f==='온수'?'hot2':f==='얼음'?'ice':''}">${f}</span>`).join('') + (m.perk?`<span class="tag bonus">${m.perk}</span>`:''); }
+function seg(id,key,opts,cur){ return `<div class="seg" role="group">${opts.map(o=>`<button type="button" data-m="${id}" data-k="${key}" data-v="${o.v}" aria-pressed="${String(o.v)===String(cur)}">${o.l}</button>`).join('')}</div>`; }
+function renderList(){
+  document.getElementById('list').innerHTML = MODELS.filter(m=>m.cat===cat).map(m=>{
+    const s = state[m.id], t = m.types[s.type], q = quote(m,s), isOpen = open===m.id;
+    const flag = q.months ? `<span class="flag"><em>${m.promo.kind==='tenk'?'월 1만원':'반값'}</em> ${q.months}개월</span>` : '';
+    const priceHtml = q.months
+      ? `<div class="price num"><del>월 ${won(q.after)}</del><span class="now">월 ${won(q.promo)}</span><span class="when">처음 ${q.months}개월</span></div><div class="after num">${q.months+1}개월차부터 월 ${won(q.after)} · ${q.years}년 · ${q.care}</div>`
+      : `<div class="price num"><span class="now plain">월 ${won(q.after)}</span></div><div class="after num">${q.years}년 약정 · ${q.care}</div>`;
+    return `<article class="item${m.wide?' wide':''}" id="m-${m.id}"><div class="row">
+      <div class="pic">${img(q.img,q.model)}${flag}</div>
+      <div class="info"><div class="code">코웨이 · ${q.code}</div><h3>${m.name}</h3><div class="tags">${tags(t,m)}</div>${priceHtml}
+        <button class="toggle" type="button" data-open="${m.id}" aria-expanded="${isOpen}">${isOpen?'조건 접기 ⌃':'약정 · 관리 바꿔보기 ⌄'}</button></div></div>
+      ${isOpen?`<div class="panel">
+        ${m.types.length>1?`<div class="fld"><span class="lab">기능</span>${seg(m.id,'type',m.types.map((x,i)=>({v:i,l:x.label})),s.type)}</div>`:''}
+        <div class="fld"><span class="lab">약정 기간 (의무사용)</span>${seg(m.id,'years',yearsOf(t).map(y=>({v:y,l:y+'년'})),s.years)}</div>
+        <div class="fld"><span class="lab">관리 방식</span>${seg(m.id,'care',caresOf(t,s.years).map(c=>({v:c,l:CARE[c]})),s.care)}</div>
+        <div class="quote num"><dl>
+          ${q.months?`<dt>처음 ${q.months}개월</dt><dd class="big">월 ${won(q.promo)}</dd><dt>${q.months+1}개월차부터</dt><dd>월 ${won(q.after)}</dd><dt>할인 기간 절약</dt><dd>${won(q.save)}</dd>`
+                    :`<dt>월 렌탈료</dt><dd class="big">월 ${won(q.after)}</dd>`}
+        </dl></div>
+        <button class="btn" type="button" data-apply="${m.id}">이 조건으로 상담 신청</button></div>`:''}
+    </article>`; }).join('');
+}
+function renderDock(){
+  const el = document.getElementById('dockPick');
+  if(!picked){ el.innerHTML = `<b>12월 연말 특가 <span class="d num">${dday()}</span></b>전화·카톡·신청서 모두 무료 상담`; return; }
+  const q = quote(byId(picked), state[picked]);
+  el.innerHTML = `<b>${q.model}</b><span class="num">${q.years}년 · ${q.care} · ${q.months?`처음 ${q.months}개월 `:''}월 ${won(q.promo)}</span>`;
+}
+function modelOptions(sel){ return `<option value="">관심 제품 (모르면 추천받기)</option>` + CATS.map(c=>`<optgroup label="${c.name}">${MODELS.filter(m=>m.cat===c.id).map(m=>`<option value="${m.id}" ${m.id===sel?'selected':''}>${m.name}</option>`).join('')}</optgroup>`).join(''); }
+function renderAll(){ renderTop3(); renderTabs(); renderList(); renderDock(); document.getElementById('lastD').textContent = dday(); }
+
+/* ───────── 신청 ───────── */
+const sheet = document.getElementById('sheet'), box = document.getElementById('sheetBox');
+let lastFocus = null;
+function chosenText(){
+  if(!picked) return '<b>관심 제품</b> 선택하지 않으면 상담사가 추천해 드려요';
+  const q = quote(byId(picked), state[picked]);
+  return `<b>${q.model}</b> (${q.code})<br>${q.years}년 약정 · ${q.care}<br>${q.months?`<span class="p">처음 ${q.months}개월 월 ${won(q.promo)}</span> · 이후 `:''}월 ${won(q.after)}`;
+}
+function openSheet(){
+  lastFocus = document.activeElement;
+  box.innerHTML = `<div class="head"><h2 id="sheetTitle">무료 상담 신청</h2><button class="x" type="button" data-close>닫기</button></div>
+    <div class="chosen num" id="chosenText">${chosenText()}</div>
+    <form id="sheetForm" novalidate>
+      <label class="l" for="sModel">관심 제품<select class="field-in" id="sModel">${modelOptions(picked)}</select></label>
+      <input class="hp" id="sHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="l" for="sName">이름<input class="field-in" id="sName" type="text" autocomplete="name" placeholder="홍길동"></label>
+      <label class="l" for="sTel">연락처<input class="field-in" id="sTel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678"></label>
+      <label class="agree" for="sAgree"><input id="sAgree" type="checkbox"> <span>개인정보 수집·이용 동의 (필수) · 이름, 연락처를 렌탈 상담 목적으로 상담 종료 후 1년간 보관합니다.</span></label>
+      <p class="err" id="sErr" role="alert"></p>
+      <button class="btn sale" type="submit">신청하기</button>
+      <p class="terms">신청만으로 가입·결제되지 않아요. 1833-8832로 확인 전화를 드립니다.</p>
+    </form>`;
+  sheet.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sName').focus();
+}
+function closeSheet(){ sheet.hidden = true; document.body.style.overflow = ''; lastFocus?.focus?.(); }
+/* 유입 경로: 처음 들어온 주소의 광고 정보(utm)를 기억해 두고 신청 때 함께 보냄 (이름·번호는 광고 매체로 보내지 않음) */
+const SRC = (()=>{ let s = null; try { s = JSON.parse(sessionStorage.getItem('src')||'null'); } catch {}
+  if(!s){ const p = new URLSearchParams(location.search); let ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch {}
+    s = { landing: location.href.slice(0,500), referrer: ref, keyword: p.get('utm_term')||p.get('keyword')||'', campaign: p.get('utm_campaign')||'',
+          medium: [p.get('utm_source'), p.get('utm_medium')].filter(Boolean).join(' / '), device: /Mobi|Android/i.test(navigator.userAgent) ? '모바일' : 'PC' };
+    try { sessionStorage.setItem('src', JSON.stringify(s)); } catch {} }
+  return s; })();
+function channel(){ return SRC.medium ? `${SRC.medium}${SRC.campaign?' / '+SRC.campaign:''}` : (SRC.referrer || '직접 방문'); }
+let sending = false;
+async function submitLead(pre){
+  const name = document.getElementById(pre+'Name').value.trim(), tel = document.getElementById(pre+'Tel').value.replace(/[^0-9]/g,''), err = document.getElementById(pre+'Err');
+  err.textContent = '';
+  if(!name){ err.textContent='이름을 입력해 주세요.'; document.getElementById(pre+'Name').focus(); return; }
+  if(!/^01[016789][0-9]{7,8}$/.test(tel)){ err.textContent='010으로 시작하는 휴대폰 번호를 입력해 주세요.'; document.getElementById(pre+'Tel').focus(); return; }
+  if(!document.getElementById(pre+'Agree').checked){ err.textContent='개인정보 수집·이용에 동의해야 신청할 수 있어요.'; return; }
+  if(sending) return;
+  const sel = document.getElementById(pre+'Model').value || null; if(sel!==picked){ picked = sel; renderDock(); }
+  const q = picked ? quote(byId(picked), state[picked]) : null;
+  const payload = { name, phone: tel, agreePrivacy: true, website: document.getElementById(pre+'Hp')?.value || '',
+    pick: picked ? { id: picked, type: state[picked].type, years: state[picked].years, care: state[picked].care } : null,
+    from: pre==='q' ? '빠른 신청서' : '신청 창', source: SRC };
+  const btn = document.querySelector(`#${pre==='q'?'quickForm':'sheetForm'} button[type=submit]`);
+  sending = true; if(btn){ btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = '보내는 중…'; }
+  let res;
+  try { const r = await fetch('/api/leads', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    res = (r.headers.get('content-type')||'').includes('json') ? await r.json() : { demo: true };
+  } catch { res = { demo: true }; }
+  sending = false; if(btn){ btn.disabled = false; btn.textContent = btn.dataset.t; }
+  if(res && res.ok){   // 실제 서버에 저장됨 → 완료 페이지 (전환 집계는 완료 페이지에서 한 번만)
+    try { sessionStorage.setItem('lead', JSON.stringify({ name, phone: tel.replace(/^(\d{3})\d{3,4}(\d{4})$/,'$1-****-$2'),
+      model: q ? `${q.model} (${q.code})` : '', cond: q ? `${q.years}년 · ${q.care}` : '', price: q ? (q.months?`처음 ${q.months}개월 월 ${won(q.promo)} · 이후 월 ${won(q.after)}`:`월 ${won(q.after)}`) : '' })); } catch {}
+    try { sessionStorage.removeItem('lead_tracked'); } catch {}
+    location.href = '/thanks'; return;
+  }
+  if(!res.demo){ err.textContent = res.error || '저장 중 문제가 생겼습니다. 전화(1833-8832)나 카카오톡으로 상담해 주세요.'; return; }
+  /* 서버가 없는 시안 화면: 전송 대신 상담사에게 갈 내용을 미리 보여줌 */
+  const lead = {'이름':name, '연락처':tel.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'),
+    '제품':q?`${q.model} (${q.code})`:'추천 요청', '약정 / 관리':q?`${q.years}년 / ${q.care}`:'-',
+    '할인 조건':q?(q.months?`${q.promoName} · 월 ${won(q.promo)}`:'약정할인가'):'-', '이후 월요금':q?won(q.after):'-',
+    '요금 기준':D.basis+' 요금표', '신청 위치':payload.from, '유입 경로':channel()};
+  if(sheet.hidden){ lastFocus = document.activeElement; sheet.hidden = false; document.body.style.overflow='hidden'; }
+  box.innerHTML = `<div class="head"><h2 id="sheetTitle">신청 미리보기</h2><button class="x" type="button" data-close>닫기</button></div>
+    <p style="margin:0;font-size:20px;font-weight:900;color:var(--navy)">${name}님, 곧 연락드릴게요.</p>
+    <div class="payload num"><b>상담사에게 전달되는 내용</b><dl>${Object.entries(lead).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
+    <p class="terms">시안 화면이라 실제로 전송되지 않습니다. 실제 사이트에서는 관리자 화면의 상담 목록에 저장되고 완료 페이지로 넘어갑니다.</p>`;
+}
+
+/* ───────── 이벤트 ───────── */
+document.addEventListener('click', e=>{
+  if(e.target===sheet){ closeSheet(); return; }
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.slide){ go(+b.dataset.slide); auto(); return; }
+  if(b.dataset.cat){ cat = b.dataset.cat; open = null; renderTabs(); renderList(); return; }
+  if(b.dataset.open){ open = open===b.dataset.open?null:b.dataset.open; renderList(); document.querySelector(`[data-open="${b.dataset.open}"]`)?.focus(); return; }
+  if(b.dataset.topopen){ openTop = openTop===b.dataset.topopen?null:b.dataset.topopen; renderTop3(); document.querySelector(`[data-topopen="${b.dataset.topopen}"]`)?.focus(); return; }
+  if(b.dataset.select){ picked = picked===b.dataset.select?null:b.dataset.select; renderTop3(); renderDock(); document.querySelector(`[data-select="${b.dataset.select}"]`)?.focus(); return; }
+  if(b.dataset.jump){ const m = byId(b.dataset.jump); cat = m.cat; open = m.id; renderTabs(); renderList();
+    document.getElementById('m-'+m.id).scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  if(b.dataset.k){
+    const m = byId(b.dataset.m), s = state[m.id];
+    s[b.dataset.k] = b.dataset.k==='care' ? b.dataset.v : Number(b.dataset.v);
+    const t = m.types[s.type];
+    if(t.care[s.care]?.[s.years]==null){ /* 없는 조합이면 가능한 값으로 맞춤 */
+      if(!yearsOf(t).includes(s.years)) s.years = Math.max(...yearsOf(t));
+      if(t.care[s.care]?.[s.years]==null) s.care = caresOf(t,s.years)[0]; }
+    picked = m.id; renderList(); renderDock(); renderTop3();
+    document.querySelector(`[data-m="${m.id}"][data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`)?.focus(); return; }
+  if(b.dataset.apply){ picked = b.dataset.apply; renderDock(); openSheet(); return; }
+  if(b.hasAttribute('data-open-sheet')){ openSheet(); return; }
+  if(b.hasAttribute('data-close')){ closeSheet(); return; }
+});
+document.addEventListener('change', e=>{ if(e.target.id==='sModel'){ picked = e.target.value||null; renderDock(); document.getElementById('chosenText').innerHTML = chosenText(); } });
+document.addEventListener('submit', e=>{ e.preventDefault(); if(e.target.id==='quickForm') submitLead('q'); if(e.target.id==='sheetForm') submitLead('s'); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !sheet.hidden) closeSheet(); });
+
+/* 광고별 첫 배너: 운영 주소 ?b=ice, 시안 링크 #ice */
+const want = new URLSearchParams(location.search).get('b') || location.hash.slice(1);
+renderBanners(); renderAll();
+document.getElementById('qModel').innerHTML = modelOptions(null);
+go(Math.max(0, BANNERS.findIndex(b=>b.key===want))); auto();
+</script>

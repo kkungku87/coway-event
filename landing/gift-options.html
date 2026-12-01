@@ -1,0 +1,278 @@
+<title>사은품 섹션 시안 3종</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@800;900&display=swap">
+<style>
+/* 비교 보드: 휴대폰 화면 3개를 나란히(좁으면 세로로). 각 시안은 이벤트 페이지 톤(파랑 #3E8EF0)을 공유하되 구성 방식이 다름 */
+:root{
+  color-scheme:light;
+  --blue:#3e8ef0; --grad-a:#5eaaf7; --grad-b:#3e8ef0; --deep:#1f5fc4; --ink:#1b1c1f; --label:#4a5568; --muted:#6b7480;
+  --pale:#e6f1fd; --pale2:#cfe3fb; --line:#e3ebf5; --paper:#ffffff; --board:#eef2f7;
+  --sale:#ff5247; --gold:#ffe066; --gold-deep:#f2b705;
+  --shadow:0 8px 18px rgba(20,60,140,.12);
+  --font:"Pretendard Variable","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  --latin:"Montserrat","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--board);color:var(--ink);font:15px/1.6 var(--font);word-break:keep-all;-webkit-font-smoothing:antialiased}
+.board{max-width:1240px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.board>header h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.8px;text-wrap:balance}
+.board>header p{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:62ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;margin-top:22px;align-items:start}
+.col{min-width:0}
+.col .meta{margin-bottom:10px}
+.col .meta b{display:inline-block;background:var(--ink);color:#fff;font-family:var(--latin);font-weight:900;font-size:12px;border-radius:6px;padding:2px 8px}
+.col .meta h2{margin:6px 0 2px;font-size:18px;font-weight:900;letter-spacing:-.5px}
+.col .meta p{margin:0;font-size:13px;color:var(--muted)}
+.phone{max-width:390px;margin:0 auto;background:var(--paper);border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(20,40,80,.16);border:6px solid #1b1c1f}
+.phone img{display:block}
+.num{font-variant-numeric:tabular-nums}
+h2,h3{text-wrap:balance}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ───── A. 선물상자 언박싱 ───── */
+.a{background:linear-gradient(180deg,#f4f9ff 0%,#e6f1fd 100%);padding:0 0 26px}
+.a-top{position:relative;padding:30px 20px 110px;background:linear-gradient(180deg,var(--grad-a),var(--grad-b));color:#fff;text-align:center;overflow:hidden}
+.a-top::before{content:"";position:absolute;left:50%;top:0;height:58px;width:28px;transform:translateX(-50%);background:linear-gradient(90deg,#ff6b6b,#ff5247 50%,#e03f36)}
+.a-top::after{content:"";position:absolute;left:0;right:0;bottom:62px;height:20px;background:linear-gradient(180deg,#ff6b6b,#e03f36);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.a-top>*{position:relative;z-index:1}
+.a-bow{width:74px;height:46px;margin:0 auto -4px;position:relative}
+.a-bow i{position:absolute;top:6px;width:36px;height:32px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:9px solid #ff5247;background:transparent}
+.a-bow i:first-child{left:0;transform:rotate(-24deg)}
+.a-bow i:last-child{right:0;transform:rotate(24deg)}
+.a-tag{display:inline-block;background:#fff;color:var(--blue);font-weight:900;font-size:13px;border-radius:999px;padding:5px 14px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.a-top h3{margin:18px 0 0;font-size:27px;line-height:1.28;font-weight:900;letter-spacing:-1px;text-shadow:0 2px 0 rgba(0,0,0,.08)}
+.a-top h3 em{font-style:normal;color:var(--gold)}
+.a-best{margin:-58px 16px 0;position:relative;z-index:2;background:#fff;border-radius:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:46% 1fr;gap:12px;padding:14px;align-items:center}
+.a-best img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.a-best .badge{display:inline-block;background:var(--sale);color:#fff;font-family:var(--latin);font-weight:900;font-size:11px;letter-spacing:.06em;border-radius:6px;padding:2px 8px}
+.a-best strong{display:block;margin-top:6px;font-size:18px;line-height:1.3;letter-spacing:-.5px}
+.a-best p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.a-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 16px 0}
+.a-item{background:#fff;border-radius:18px;padding:8px 8px 10px;box-shadow:0 4px 12px rgba(20,60,140,.08)}
+.a-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.a-item span{display:block;margin-top:7px;font-size:10.5px;font-weight:700;color:var(--blue)}
+.a-item b{display:block;font-size:13px;line-height:1.35;letter-spacing:-.3px}
+.a-more{margin:12px 16px 0;text-align:center;font-size:13px;font-weight:700;color:var(--deep);background:#fff;border:1.5px dashed var(--pale2);border-radius:14px;padding:11px}
+.a-flow{display:flex;align-items:center;justify-content:space-between;margin:20px 22px 0;position:relative}
+.a-flow::before{content:"";position:absolute;left:18px;right:18px;top:17px;height:3px;background:var(--pale2);border-radius:3px}
+.a-flow div{position:relative;text-align:center;flex:1}
+.a-flow i{display:grid;place-items:center;width:36px;height:36px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid var(--blue);font-style:normal;font-weight:900;color:var(--blue);font-family:var(--latin)}
+.a-flow div:last-child i{background:var(--blue);color:#fff}
+.a-flow span{display:block;margin-top:6px;font-size:12px;font-weight:700}
+.cta{display:block;width:calc(100% - 32px);margin:20px 16px 0;border:0;border-radius:14px;background:var(--sale);color:#fff;font:900 16px/1 var(--font);padding:16px;cursor:pointer;box-shadow:0 8px 18px rgba(255,82,71,.28)}
+.fine{margin:12px 20px 0;font-size:11px;color:var(--muted);line-height:1.7}
+
+/* ───── B. 매거진 카탈로그 ───── */
+.b{background:#fff;padding:30px 0 26px}
+.b-head{padding:0 20px;position:relative}
+.b-word{font-family:var(--latin);font-weight:900;font-size:76px;line-height:.9;letter-spacing:-3px;color:transparent;-webkit-text-stroke:2px var(--pale2);margin:0;user-select:none}
+.b-head h3{margin:-30px 0 0;font-size:26px;line-height:1.3;font-weight:900;letter-spacing:-1px;position:relative}
+.b-head h3 em{font-style:normal;color:var(--blue);background:linear-gradient(transparent 62%,#fff1a8 62%)}
+.b-head p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.b-count{display:flex;align-items:baseline;gap:6px;margin-top:14px}
+.b-count b{font-family:var(--latin);font-size:34px;font-weight:900;color:var(--blue);letter-spacing:-1px}
+.b-count span{font-size:13px;font-weight:700;color:var(--label)}
+.b-chips{display:flex;gap:6px;padding:16px 20px 0;overflow-x:auto;scrollbar-width:none}
+.b-chips::-webkit-scrollbar{display:none}
+.b-chips button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:700 13px var(--font);color:var(--label);cursor:pointer}
+.b-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.b-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 20px 6px;scrollbar-width:none}
+.b-rail::-webkit-scrollbar{display:none}
+.b-card{flex:0 0 62%;scroll-snap-align:start;position:relative;border-radius:20px;overflow:hidden;background:var(--pale);aspect-ratio:4/5}
+.b-card img{width:100%;height:100%;object-fit:cover}
+.b-card .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(180deg,transparent,rgba(10,20,40,.78));color:#fff}
+.b-card .cap small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.b-card .cap b{display:block;font-size:16px;line-height:1.3;letter-spacing:-.4px}
+.b-card .no{position:absolute;left:12px;top:10px;font-family:var(--latin);font-weight:900;font-size:13px;color:#fff;background:rgba(27,28,31,.55);border-radius:999px;padding:2px 9px}
+.b-hint{padding:4px 20px 0;font-size:12px;color:var(--muted)}
+.b-steps{list-style:none;margin:22px 20px 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.b-steps li{display:grid;grid-template-columns:54px 1fr;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.b-steps b{font-family:var(--latin);font-weight:900;font-size:22px;color:var(--pale2)}
+.b-steps li:last-child b{color:var(--blue)}
+.b-steps span{font-size:14px;font-weight:700}
+.b-steps small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.b .cta{background:var(--ink);box-shadow:none}
+
+/* ───── C. 사은품 교환권 ───── */
+.c{background:linear-gradient(180deg,var(--grad-a) 0%,var(--grad-b) 58%,#2f77dc 100%);padding:30px 16px 26px;color:#fff}
+.c-ticket{position:relative;display:grid;grid-template-columns:62px 1fr;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 14px 26px rgba(10,40,100,.25)}
+.c-stub{background:var(--gold);border-radius:18px 0 0 18px;display:grid;place-items:center;border-right:2px dashed rgba(27,28,31,.25);position:relative}
+.c-stub span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--latin);font-weight:900;letter-spacing:.2em;font-size:15px;color:#5c4300}
+.c-stub::before,.c-stub::after{content:"";position:absolute;right:-11px;width:20px;height:20px;border-radius:50%;background:#4d9bf3}
+.c-stub::before{top:-10px}
+.c-stub::after{bottom:-10px;background:#3f8ff0}
+.c-main{padding:18px 16px 16px}
+.c-main small{font-size:12px;font-weight:700;color:var(--blue)}
+.c-main h3{margin:2px 0 0;font-size:24px;line-height:1.25;font-weight:900;letter-spacing:-.8px}
+.c-main p{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.c-rules{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.c-rules span{font-size:11px;font-weight:700;background:var(--pale);color:var(--deep);border-radius:6px;padding:3px 8px}
+.c-intro{text-align:center;margin:26px 0 0}
+.c-intro h4{margin:0;font-size:20px;font-weight:900;letter-spacing:-.6px}
+.c-intro p{margin:4px 0 0;font-size:12px;opacity:.85}
+.c-shelf{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;padding:0 4px}
+.c-item{text-align:center;position:relative;min-width:0}
+.c-item .on{position:relative;padding:0 6px}
+.c-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:3px solid rgba(255,255,255,.9);box-shadow:0 10px 16px rgba(10,30,80,.28)}
+.c-item .on::after{content:"";display:block;height:8px;margin:6px -8px 0;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.15));box-shadow:0 6px 10px rgba(10,30,80,.2)}
+.c-item b{display:block;margin-top:6px;font-size:11.5px;line-height:1.35;font-weight:700}
+.c-plus .on{aspect-ratio:1;display:grid;place-items:center;border-radius:14px;border:2px dashed rgba(255,255,255,.7);margin:0 6px;padding:0}
+.c-plus .on::after{display:none}
+.c-plus .on strong{font-family:var(--latin);font-size:24px;font-weight:900;line-height:1}
+.c-plus .on em{display:block;font-style:normal;font-size:11px;font-weight:700}
+.c-plus .gap{display:block;height:14px}
+.c .cta{background:#fff;color:var(--blue);box-shadow:0 8px 18px rgba(10,30,80,.25);width:100%;margin:22px 0 0}
+.c .fine{color:rgba(255,255,255,.85);margin:12px 4px 0}
+
+/* 비교 표 */
+.cmp{margin-top:34px;background:#fff;border-radius:18px;padding:18px;box-shadow:var(--shadow);overflow-x:auto}
+.cmp h2{margin:0 0 10px;font-size:18px;font-weight:900}
+.cmp table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.cmp th,.cmp td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{color:var(--muted);font-weight:700;white-space:nowrap}
+.cmp td b{color:var(--blue)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="board">
+  <header>
+    <h1>렌탈 고객 사은품 섹션 · 시안 3종</h1>
+    <p>세 가지 모두 이벤트 페이지 톤(파랑·흰 카드)에 맞췄고, 같은 사은품 8개를 서로 다른 방식으로 보여줍니다. 마음에 드는 시안을 고르시면 이벤트 페이지에 넣겠습니다.</p>
+  </header>
+
+  <div class="cols">
+    <!-- ───────── A ───────── -->
+    <section class="col" aria-labelledby="ta">
+      <div class="meta"><b>A</b><h2 id="ta">선물상자 언박싱</h2><p>리본 묶인 상자를 여는 장면으로 시작해, 인기 사은품 1개를 크게 보여줍니다.</p></div>
+      <div class="phone"><div class="a">
+        <div class="a-top">
+          <div class="a-bow" aria-hidden="true"><i></i><i></i></div>
+          <span class="a-tag">렌탈 고객 100% 증정</span>
+          <h3>렌탈만 해도<br><em>선물이 따라와요</em></h3>
+        </div>
+        <div class="a-best">
+          <img src="img/g-nespresso.jpg" alt="네스프레소 버츄오 플러스" loading="lazy">
+          <div><span class="badge">BEST</span><strong>네스프레소<br>버츄오 플러스</strong><p>이번 달 고객님들이<br>가장 많이 고른 사은품</p></div>
+        </div>
+        <div class="a-grid">
+          <div class="a-item"><img src="img/g-cuckoo.jpg" alt="" loading="lazy"><span>주방</span><b>쿠쿠 6인용 압력밥솥</b></div>
+          <div class="a-item"><img src="img/g-airfryer.jpg" alt="" loading="lazy"><span>주방</span><b>롯데 15L 에어프라이어</b></div>
+          <div class="a-item"><img src="img/g-samsung.jpg" alt="" loading="lazy"><span>주방</span><b>삼성 그릴프라이 전자레인지</b></div>
+          <div class="a-item"><img src="img/g-robot.jpg" alt="" loading="lazy"><span>생활</span><b>기펠 로봇청소기</b></div>
+          <div class="a-item"><img src="img/g-tefal.jpg" alt="" loading="lazy"><span>주방</span><b>테팔 매직핸즈 9p</b></div>
+          <div class="a-item"><img src="img/g-blanket.jpg" alt="" loading="lazy"><span>생활</span><b>알레르망 차렵이불</b></div>
+        </div>
+        <div class="a-more">+ 하임셰프 식기건조기 외 70여 가지 더 있어요</div>
+        <div class="a-flow" aria-label="사은품 받는 순서">
+          <div><i>1</i><span>상담 신청</span></div>
+          <div><i>2</i><span>렌탈 설치</span></div>
+          <div><i>3</i><span>사은품 선택</span></div>
+        </div>
+        <button class="cta" type="button">사은품 고르고 상담받기</button>
+        <p class="fine">※ 사은품은 1가지만 고를 수 있으며, 제품별로 고를 수 있는 목록이 다릅니다.<br>※ 사은품은 순차 배송되며 구성은 시기에 따라 바뀔 수 있습니다.</p>
+      </div></div>
+    </section>
+
+    <!-- ───────── B ───────── -->
+    <section class="col" aria-labelledby="tb">
+      <div class="meta"><b>B</b><h2 id="tb">매거진 카탈로그</h2><p>잡지 화보처럼 큰 사진을 옆으로 넘겨 봅니다. 분류 버튼으로 골라 볼 수 있어요.</p></div>
+      <div class="phone"><div class="b">
+        <div class="b-head">
+          <p class="b-word" aria-hidden="true">GIFT</p>
+          <h3>고르는 재미까지<br><em>렌탈 혜택</em>입니다</h3>
+          <p>렌탈 고객이라면 누구나, 원하는 사은품 1가지</p>
+          <div class="b-count"><b class="num">70+</b><span>가지 중에서 골라요</span></div>
+        </div>
+        <div class="b-chips" role="group" aria-label="사은품 분류">
+          <button type="button" data-f="all" aria-pressed="true">전체</button>
+          <button type="button" data-f="kitchen" aria-pressed="false">주방</button>
+          <button type="button" data-f="coffee" aria-pressed="false">커피·가전</button>
+          <button type="button" data-f="life" aria-pressed="false">생활</button>
+        </div>
+        <div class="b-rail" id="bRail"></div>
+        <p class="b-hint">옆으로 넘겨서 더 보기 →</p>
+        <ol class="b-steps">
+          <li><b>01</b><span>상담 신청<small>원하는 제품과 사은품을 말씀해 주세요</small></span></li>
+          <li><b>02</b><span>렌탈 설치<small>본사 기사가 방문해 설치해요</small></span></li>
+          <li><b>03</b><span>사은품 받기<small>고른 사은품을 순차 배송해 드려요</small></span></li>
+        </ol>
+        <button class="cta" type="button">사은품 포함 견적 받기</button>
+        <p class="fine">※ 사은품은 1가지만 고를 수 있으며, 제품별로 고를 수 있는 목록이 다릅니다. 구성은 시기에 따라 바뀔 수 있습니다.</p>
+      </div></div>
+    </section>
+
+    <!-- ───────── C ───────── -->
+    <section class="col" aria-labelledby="tc">
+      <div class="meta"><b>C</b><h2 id="tc">사은품 교환권</h2><p>렌탈 고객에게 교환권을 주는 느낌의 티켓으로 시작하고, 사은품은 진열대 위에 올립니다.</p></div>
+      <div class="phone"><div class="c">
+        <div class="c-ticket">
+          <div class="c-stub" aria-hidden="true"><span>GIFT</span></div>
+          <div class="c-main">
+            <small>12월 렌탈 고객 전원</small>
+            <h3>사은품 교환권<br>1매 증정</h3>
+            <p>상담 때 진열대에서 마음에 드는 사은품을 골라 주세요.</p>
+            <div class="c-rules"><span>1인 1개</span><span>제품별 목록 상이</span><span class="num">12.31 신청분까지</span></div>
+          </div>
+        </div>
+        <div class="c-intro"><h4>이달의 사은품 진열대</h4><p>주방·생활가전 70여 가지 중 인기 상품</p></div>
+        <div class="c-shelf">
+          <div class="c-item"><div class="on"><img src="img/g-nespresso.jpg" alt="" loading="lazy"></div><b>네스프레소 버츄오</b></div>
+          <div class="c-item"><div class="on"><img src="img/g-cuckoo.jpg" alt="" loading="lazy"></div><b>쿠쿠 압력밥솥</b></div>
+          <div class="c-item"><div class="on"><img src="img/g-airfryer.jpg" alt="" loading="lazy"></div><b>롯데 에어프라이어</b></div>
+          <div class="c-item"><div class="on"><img src="img/g-samsung.jpg" alt="" loading="lazy"></div><b>삼성 전자레인지</b></div>
+          <div class="c-item"><div class="on"><img src="img/g-tefal.jpg" alt="" loading="lazy"></div><b>테팔 매직핸즈</b></div>
+          <div class="c-item"><div class="on"><img src="img/g-dishdryer.jpg" alt="" loading="lazy"></div><b>하임셰프 식기건조기</b></div>
+          <div class="c-item"><div class="on"><img src="img/g-robot.jpg" alt="" loading="lazy"></div><b>기펠 로봇청소기</b></div>
+          <div class="c-item"><div class="on"><img src="img/g-blanket.jpg" alt="" loading="lazy"></div><b>알레르망 차렵이불</b></div>
+          <div class="c-item c-plus"><div class="on"><div><strong class="num">+70</strong><em>가지 더</em></div></div><span class="gap"></span><b>상담 때 안내</b></div>
+        </div>
+        <button class="cta" type="button">교환권 받고 상담 신청</button>
+        <p class="fine">※ 사은품은 1가지만 고를 수 있으며, 순차 배송됩니다. 구성은 시기에 따라 바뀔 수 있습니다.</p>
+      </div></div>
+    </section>
+  </div>
+
+  <section class="cmp" aria-labelledby="tcmp">
+    <h2 id="tcmp">세 시안 비교</h2>
+    <table>
+      <thead><tr><th></th><th>A 선물상자 언박싱</th><th>B 매거진 카탈로그</th><th>C 사은품 교환권</th></tr></thead>
+      <tbody>
+        <tr><th>첫인상</th><td>리본·상자로 "선물"이 바로 읽힘</td><td>여백이 넓고 고급스러움</td><td>"나도 받는다"는 소유감</td></tr>
+        <tr><th>사은품 보이는 수</th><td>7개 + 대표 1개 강조</td><td>한 번에 1.5개, 넘기며 8개</td><td>8개 + "+70" 한 화면</td></tr>
+        <tr><th>화면 길이</th><td>중간</td><td>가장 짧음</td><td>중간</td></tr>
+        <tr><th>잘 맞는 상황</th><td>인기 사은품 1개를 밀고 싶을 때</td><td>사은품 수가 많아 분류가 필요할 때</td><td>마감 기한·이벤트 느낌을 살릴 때</td></tr>
+        <tr><th>추천</th><td colspan="3"><b>C</b>를 추천합니다. 12월 31일 마감과 "렌탈 고객 전원"이 한 장의 교환권으로 묶여 이벤트 페이지 성격과 가장 잘 맞고, 사은품 8개가 한 화면에 보여 스크롤 부담이 적습니다.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+/* B 시안: 분류 버튼으로 카드 걸러 보기 */
+const GIFTS = [
+  {img:'img/g-nespresso.jpg', name:'네스프레소 버츄오 플러스', cat:'coffee', tag:'커피·가전'},
+  {img:'img/g-cuckoo.jpg', name:'쿠쿠 6인용 압력밥솥', cat:'kitchen', tag:'주방'},
+  {img:'img/g-airfryer.jpg', name:'롯데 15L 에어프라이어', cat:'kitchen', tag:'주방'},
+  {img:'img/g-samsung.jpg', name:'삼성 그릴프라이 전자레인지', cat:'coffee', tag:'커피·가전'},
+  {img:'img/g-tefal.jpg', name:'테팔 매직핸즈 9p', cat:'kitchen', tag:'주방'},
+  {img:'img/g-dishdryer.jpg', name:'하임셰프 식기건조기', cat:'kitchen', tag:'주방'},
+  {img:'img/g-robot.jpg', name:'기펠 로봇청소기', cat:'life', tag:'생활'},
+  {img:'img/g-blanket.jpg', name:'알레르망 차렵이불', cat:'life', tag:'생활'}
+];
+function renderRail(f){
+  const list = GIFTS.filter(g=>f==='all'||g.cat===f);
+  document.getElementById('bRail').innerHTML = list.map((g,i)=>`<figure class="b-card" style="margin:0">
+    <img src="${g.img}" alt="${g.name}" loading="lazy"><span class="no num">${String(i+1).padStart(2,'0')}</span>
+    <figcaption class="cap"><small>${g.tag}</small><b>${g.name}</b></figcaption></figure>`).join('');
+  document.getElementById('bRail').scrollLeft = 0;
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-f]'); if(!b) return;
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+  renderRail(b.dataset.f);
+});
+renderRail('all');
+</script>

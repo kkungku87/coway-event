@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>상담 신청 완료 | 코웨이 12월 연말 특가</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+:root{--grad-a:#5eaaf7;--grad-b:#3e8ef0;--blue:#3e8ef0;--ink:#1b1c1f;--muted:#6b7480;--pale:#e6f1fd;--sale:#ff5247;
+  --font:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7fc;color:var(--ink);font:15px/1.6 var(--font);word-break:keep-all}
+.top{background:linear-gradient(180deg,var(--grad-a),var(--grad-b));color:#fff;text-align:center;padding:48px 20px 70px}
+.ok{width:64px;height:64px;margin:0 auto;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:32px;font-weight:900}
+h1{margin:16px 0 0;font-size:26px;font-weight:900;letter-spacing:-1px}
+.top p{margin:6px 0 0;opacity:.9}
+.wrap{max-width:520px;margin:-44px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px)) 40px}
+.card{background:#fff;border-radius:18px;box-shadow:0 8px 18px rgba(20,60,140,.12);padding:18px}
+.card h2{margin:0 0 10px;font-size:16px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+dt{color:var(--muted)}dd{margin:0;font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.btns a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;font-weight:700;text-decoration:none}
+.tel{background:var(--pale);color:var(--blue)}.kakao{background:#fee500;color:#3a1d1d}
+.home{display:block;margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+.note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7}
+</style>
+<script>
+  /* 광고 전환 설정 (관리자 화면 › 광고 설정 값으로 서버가 바꿔 넣음) */
+  window.TRACK_CONFIG = {
+  };
+</script>
+<!-- [직접 붙여넣기 · 공통 코드 (head)] 당근 비즈니스 픽셀, 카카오 모먼트 픽셀 등 -->
+</head>
+<body>
+<section class="top">
+  <div class="ok" aria-hidden="true">✓</div>
+  <h1>상담 신청이 접수됐어요</h1>
+  <p>확인 후 대표번호 <b>1833-8832</b>로 연락드릴게요.</p>
+</section>
+<div class="wrap">
+  <div class="card" id="sum" hidden>
+    <h2>신청하신 내용</h2>
+    <dl id="sumList"></dl>
+  </div>
+  <div class="btns">
+    <a class="tel" href="tel:18338832">전화로 바로 상담</a>
+    <a class="kakao" href="https://pf.kakao.com/_zwxfnb/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+  </div>
+  <p class="note">· 전화 상담: 평일 09:00~18:00 (주말·공휴일 제외)<br>· 카카오톡: 24시간 접수, 순서대로 답변드려요.<br>· 신청만으로 가입이나 결제는 되지 않습니다.</p>
+  <a class="home" href="/">← 12월 특가 다시 보기</a>
+</div>
+<script>
+  // 신청 페이지가 넘겨준 요약 (전화번호는 가린 값만 받음)
+  let s = null; try { s = JSON.parse(sessionStorage.getItem('lead') || 'null'); } catch {}
+  if (s) {
+    const rows = [['이름', s.name], ['연락처', s.phone], ['제품', s.model || '상담사 추천'], ['약정·관리', s.cond], ['요금', s.price]].filter(r => r[1]);
+    const dl = document.getElementById('sumList');
+    rows.forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
+    document.getElementById('sum').hidden = false;
+    // 전환 집계는 여기서 한 번만 (새로고침해도 두 번 세지 않음)
+    if (!sessionStorage.getItem('lead_tracked')) {
+      try { sessionStorage.setItem('lead_tracked', '1'); } catch {}
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+      /* [직접 붙여넣기 · 상담 신청 완료 전환 코드] 관리자 화면 › 광고 설정에서 넣은 코드가 여기서 실행됩니다 */
+    }
+  }
+</script>
+</body>
+</html>

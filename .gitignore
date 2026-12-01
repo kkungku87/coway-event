@@ -1,0 +1,19 @@
+# 수수료·내부 정책이 들어 있는 엑셀은 절대 올리지 않음
+*.xlsx
+*.xls
+*.csv
+
+# 배포 묶음 (deploy/build.ps1로 매번 새로 만듦)
+aispace_files/
+
+# 설치 파일·비밀값
+node_modules/
+.env
+.env.*
+*.log
+
+# 편집기·운영체제 임시 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

@@ -1,0 +1,180 @@
+<title>메인배너 이미지 시안 3종</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 비교 보드: 세로로 키운 배너 3개. 글자 영역은 같고 제품 이미지 연출만 다름 */
+:root{
+  color-scheme:light;
+  --grad-a:#5eaaf7; --grad-b:#3e8ef0; --blue:#3e8ef0; --ink:#1b1c1f; --muted:#6b7480; --board:#eef2f7;
+  --sale:#ff5247; --gold:#ffe066; --pale2:#cfe3fb;
+  --font:"Pretendard Variable","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--board);color:var(--ink);font:15px/1.6 var(--font);word-break:keep-all;-webkit-font-smoothing:antialiased}
+.board{max-width:1240px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.board>header h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.8px;text-wrap:balance}
+.board>header p{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:64ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;margin-top:22px;align-items:start}
+.col{min-width:0}
+.meta{margin-bottom:10px}
+.meta b{display:inline-block;background:var(--ink);color:#fff;font-weight:900;font-size:12px;border-radius:6px;padding:2px 8px}
+.meta h2{margin:6px 0 2px;font-size:18px;font-weight:900;letter-spacing:-.5px}
+.meta p{margin:0;font-size:13px;color:var(--muted)}
+.phone{max-width:390px;margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(20,40,80,.16);border:6px solid #1b1c1f;background:#fff}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid #e3ebf5;font-size:13px;font-weight:700}
+.bar .logo{font-weight:900;font-size:22px;letter-spacing:-1px;color:var(--blue)}
+.bar .go{margin-left:auto;background:var(--blue);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px}
+.num{font-variant-numeric:tabular-nums}
+
+/* 공통 배너 (세로 약 640px) */
+.bn{position:relative;overflow:hidden;color:#fff;min-height:640px;padding:28px 20px 40px;display:flex;flex-direction:column;
+  background:radial-gradient(90% 55% at 50% 78%,rgba(255,255,255,.38),transparent 70%),linear-gradient(180deg,var(--grad-a) 0%,var(--grad-b) 100%)}
+.txt{position:relative;z-index:3}
+.pill{display:inline-flex;gap:6px;align-items:center;background:#fff;color:var(--blue);border-radius:999px;font-size:12px;font-weight:700;padding:5px 12px}
+.pill b{color:var(--sale)}
+.bn h3{margin:14px 0 0;font-size:34px;line-height:1.2;letter-spacing:-1.4px;font-weight:900;text-wrap:balance}
+.bn h3 span{display:block;color:var(--gold)}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:12px;flex-wrap:wrap}
+.price del{font-size:15px;opacity:.85}
+.price b{font-size:40px;font-weight:900;letter-spacing:-1.5px;line-height:1}
+.art{position:relative;flex:1;min-height:360px;margin-top:10px}
+.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;z-index:4}
+.dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.5)}
+.dots i:first-child{width:22px;background:#fff}
+.art img{display:block;position:absolute;object-fit:contain}
+
+/* ① 포디움: 제품 1대를 원형 받침 위에 크게 */
+.v1 .glow{position:absolute;left:50%;top:10px;width:300px;height:300px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.75) 0%,rgba(255,255,255,.18) 55%,transparent 70%)}
+.v1 .podium{position:absolute;left:50%;bottom:34px;width:250px;transform:translateX(-50%)}
+.v1 .podium .side{height:44px;border-radius:0 0 50% 50%/0 0 34px 34px;background:linear-gradient(90deg,#c4dbf8,#f4f9ff 45%,#b9d3f5);box-shadow:0 18px 26px rgba(10,40,100,.28)}
+.v1 .podium .top{position:absolute;left:0;right:0;top:-26px;height:52px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#ffffff,#e4effd 70%);box-shadow:inset 0 -3px 0 rgba(120,160,220,.35)}
+.v1 .hero{left:50%;bottom:62px;height:300px;width:240px;transform:translateX(-50%);filter:drop-shadow(0 14px 14px rgba(10,40,100,.25))}
+.v1 .sticker{position:absolute;right:6px;top:30px;width:96px;height:96px;border-radius:50%;background:var(--sale);color:#fff;display:grid;place-items:center;text-align:center;
+  font-weight:900;line-height:1.15;transform:rotate(10deg);box-shadow:0 10px 18px rgba(200,40,30,.35);border:3px solid #fff}
+.v1 .sticker small{display:block;font-size:12px}
+.v1 .sticker span{font-size:21px;letter-spacing:-.6px}
+
+/* ② 라인업: 아이콘 3종을 나란히, 바닥 반사 */
+.v2 .floor{position:absolute;left:-20px;right:-20px;bottom:0;height:120px;background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(255,255,255,.28))}
+.v2 .p{bottom:86px;filter:drop-shadow(0 12px 12px rgba(10,40,100,.25))}
+.v2 .p.l{left:-4px;height:210px;width:150px}
+.v2 .p.r{right:-4px;height:220px;width:150px}
+.v2 .p.c{left:50%;transform:translateX(-50%);height:290px;width:210px;z-index:2}
+.v2 .ref{bottom:86px;transform:scaleY(-1);transform-origin:bottom;opacity:.22;-webkit-mask-image:linear-gradient(0deg,transparent 55%,#000);mask-image:linear-gradient(0deg,transparent 55%,#000);filter:none}
+.v2 .ref.c{left:50%;height:290px;width:210px;transform:translateX(-50%) scaleY(-1);z-index:1}
+.v2 .names{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:space-between;padding:0 8px;font-size:12px;font-weight:700;z-index:3}
+.v2 .names span{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:2px 10px}
+.v2 .names span.on{background:#fff;color:var(--blue)}
+
+/* ③ 가격표: 반투명 카드 안 제품 + 매달린 태그 */
+.v3 .rays{position:absolute;left:50%;top:40%;width:560px;height:560px;transform:translate(-50%,-50%);border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.13) 0 8deg,transparent 8deg 22deg);-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 65%);mask-image:radial-gradient(circle,#000 20%,transparent 65%)}
+.v3 .card{position:absolute;left:24px;right:24px;top:10px;bottom:42px;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.18));border:1.5px solid rgba(255,255,255,.75);box-shadow:0 20px 30px rgba(10,40,100,.2)}
+.v3 .hero{left:50%;top:34px;bottom:62px;width:78%;transform:translateX(-50%);height:auto;filter:drop-shadow(0 16px 16px rgba(10,40,100,.3))}
+.v3 .tag{position:absolute;right:6px;top:116px;width:112px;padding:18px 10px 12px;background:var(--gold);color:var(--ink);border-radius:10px 10px 10px 10px;transform:rotate(-12deg);text-align:center;box-shadow:0 10px 16px rgba(10,40,100,.25);z-index:3}
+.v3 .tag::before{content:"";position:absolute;left:50%;top:7px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--grad-b);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.v3 .tag::after{content:"";position:absolute;left:50%;top:-34px;width:2px;height:42px;background:rgba(255,255,255,.85)}
+.v3 .tag small{display:block;font-size:11px;font-weight:700}
+.v3 .tag b{display:block;font-size:22px;font-weight:900;letter-spacing:-.8px;line-height:1.15}
+.v3 .tag em{display:block;font-style:normal;font-size:11px;font-weight:700;color:#8a6400}
+.spark{position:absolute;width:18px;height:18px;z-index:3}
+.spark::before,.spark::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:2px;transform:translate(-50%,-50%)}
+.spark::before{width:4px;height:100%}
+.spark::after{width:100%;height:4px}
+.v3 .s1{left:34px;top:30px;transform:rotate(45deg) scale(.8)}
+.v3 .s2{left:56px;bottom:110px}
+.v3 .s3{right:40px;bottom:70px;transform:scale(.6)}
+
+/* 비교 */
+.cmp{margin-top:34px;background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 18px rgba(20,60,140,.12);overflow-x:auto}
+.cmp h2{margin:0 0 10px;font-size:18px;font-weight:900}
+.cmp table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.cmp th,.cmp td{text-align:left;padding:9px 8px;border-bottom:1px solid #e3ebf5;vertical-align:top}
+.cmp th{color:var(--muted);font-weight:700;white-space:nowrap}
+.cmp td b{color:var(--blue)}
+</style>
+
+<div class="board">
+  <header>
+    <h1>메인배너 이미지 시안 3종</h1>
+    <p>배너를 세로로 키웠고(약 640px), 약정 안내 문구는 뺐습니다. 위쪽 글자는 세 시안 모두 같고, 아래 제품 이미지 연출만 다릅니다. 고르신 방식을 얼음정수기·공기청정기 배너에도 똑같이 적용합니다.</p>
+  </header>
+
+  <div class="cols">
+    <section class="col" aria-labelledby="t1">
+      <div class="meta"><b>1안</b><h2 id="t1">포디움</h2><p>제품 1대를 흰 원형 받침 위에 크게 세우고, 할인 스티커를 붙였습니다.</p></div>
+      <div class="phone"><div class="bar"><span class="logo">coway</span><span class="num">1833-8832</span><span class="go">상담신청</span></div>
+        <div class="bn v1">
+          <div class="txt"><span class="pill">12월 연말 특가 <b class="num dd">D-0</b></span>
+            <h3>아이콘 정수기<span>최대 15개월 월 1만원</span></h3>
+            <div class="price num"><del>월 26,900원</del><b>월 10,000원</b></div></div>
+          <div class="art">
+            <div class="glow"></div>
+            <div class="podium"><div class="top"></div><div class="side"></div></div>
+            <img class="hero" src="img/icon3.png" alt="아이콘 정수기 3">
+            <div class="sticker"><div><small>최대</small><span>15개월</span><small>월 1만원</small></div></div>
+          </div>
+          <div class="dots"><i></i><i></i><i></i></div>
+        </div></div>
+    </section>
+
+    <section class="col" aria-labelledby="t2">
+      <div class="meta"><b>2안</b><h2 id="t2">라인업</h2><p>아이콘 정수기 2·3·프로를 나란히 세워 선택지를 보여줍니다. 가운데가 주인공입니다.</p></div>
+      <div class="phone"><div class="bar"><span class="logo">coway</span><span class="num">1833-8832</span><span class="go">상담신청</span></div>
+        <div class="bn v2">
+          <div class="txt"><span class="pill">12월 연말 특가 <b class="num dd">D-0</b></span>
+            <h3>아이콘 정수기<span>최대 15개월 월 1만원</span></h3>
+            <div class="price num"><del>월 26,900원</del><b>월 10,000원</b></div></div>
+          <div class="art">
+            <div class="floor"></div>
+            <img class="p ref c" src="img/icon3.png" alt="">
+            <img class="p l" src="img/icon2.png" alt="아이콘 정수기 2">
+            <img class="p r" src="img/pro.png" alt="아이콘 프로">
+            <img class="p c" src="img/icon3.png" alt="아이콘 정수기 3">
+            <div class="names"><span>아이콘 2</span><span class="on">아이콘 3</span><span>아이콘 프로</span></div>
+          </div>
+          <div class="dots"><i></i><i></i><i></i></div>
+        </div></div>
+    </section>
+
+    <section class="col" aria-labelledby="t3">
+      <div class="meta"><b>3안</b><h2 id="t3">쇼케이스 + 가격표</h2><p>빛이 퍼지는 배경에 반투명 진열 카드를 두고, 노란 가격표를 매달았습니다.</p></div>
+      <div class="phone"><div class="bar"><span class="logo">coway</span><span class="num">1833-8832</span><span class="go">상담신청</span></div>
+        <div class="bn v3">
+          <div class="txt"><span class="pill">12월 연말 특가 <b class="num dd">D-0</b></span>
+            <h3>아이콘 정수기<span>최대 15개월 월 1만원</span></h3>
+            <div class="price num"><del>월 26,900원</del><b>월 10,000원</b></div></div>
+          <div class="art">
+            <div class="rays"></div>
+            <div class="card"></div>
+            <img class="hero" src="img/icon3.png" alt="아이콘 정수기 3">
+            <div class="tag"><small>12월 특가</small><b>월 1만원</b><em>최대 15개월</em></div>
+            <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
+          </div>
+          <div class="dots"><i></i><i></i><i></i></div>
+        </div></div>
+    </section>
+  </div>
+
+  <section class="cmp" aria-labelledby="tc">
+    <h2 id="tc">세 시안 비교</h2>
+    <table>
+      <thead><tr><th></th><th>1안 포디움</th><th>2안 라인업</th><th>3안 쇼케이스 + 가격표</th></tr></thead>
+      <tbody>
+        <tr><th>제품 크기</th><td>가장 큼 (1대 집중)</td><td>3대가 나눠 가짐</td><td>큼, 카드 안에 담김</td></tr>
+        <tr><th>할인 강조</th><td>빨간 원형 스티커</td><td>글자 영역만</td><td>노란 가격표</td></tr>
+        <tr><th>다른 배너 적용</th><td>얼음정수기·공기청정기 모두 쉬움</td><td>같은 계열 3종이 있어야 함 (공기청정기·비데 조합 필요)</td><td>모두 쉬움</td></tr>
+        <tr><th>잘 맞는 광고</th><td>"아이콘3 1만원" 단일 모델 광고</td><td>"아이콘 시리즈" 비교 광고</td><td>할인 행사 느낌을 강하게 줄 때</td></tr>
+        <tr><th>추천</th><td colspan="3"><b>1안</b>을 추천합니다. 광고 소재가 모델 1개를 미는 구조라 제품이 가장 크게 보이는 쪽이 광고와 연결이 자연스럽고, 얼음정수기·공기청정기 배너에도 같은 틀로 바로 적용됩니다.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+const d = Math.ceil((new Date('2026-12-31T23:59:59+09:00') - new Date())/864e5);
+document.querySelectorAll('.dd').forEach(el=>el.textContent = d>0 ? `D-${d}` : '마감');
+</script>

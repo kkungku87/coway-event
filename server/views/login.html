@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관리자 로그인 | [브랜드명]</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/images/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<style>
+  :root{--red:#E4002B;--red-dark:#B80023;--red-soft:#FDECEF;--ink:#1B2432;--sub:#5B6472;--line:#E3E6EB;--bg:#F5F6F8;--won:#1E8E3E}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;word-break:keep-all;min-height:100vh}
+  button,input{font:inherit;color:inherit}
+  .draft{background:var(--ink);color:#fff;font-size:12.5px;text-align:center;padding:5px 12px}
+  .page{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
+
+  /* 왼쪽 브랜드 패널 */
+  .side{position:relative;overflow:hidden;background:#141B26;color:#fff;padding:48px 56px;display:flex;flex-direction:column}
+  .side::before{content:"";position:absolute;width:620px;height:620px;right:-220px;top:-180px;border-radius:50%;background:radial-gradient(closest-side,rgba(228,0,43,.55),rgba(228,0,43,0))}
+  .side::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(180deg,#000 30%,transparent 90%)}
+  .side > *{position:relative;z-index:1}
+  .lockup{display:flex;align-items:center;gap:12px}
+  .lockup .mark{height:42px;width:auto;background:#fff;border-radius:10px;padding:6px 8px;box-sizing:border-box;display:block}
+  .lockup b{font-size:19px}
+  .lockup .div{width:1px;height:22px;background:rgba(255,255,255,.25)}
+  .lockup img{height:26px;width:auto;background:#fff;border-radius:6px;padding:2px 4px}
+  .side h1{font-size:34px;line-height:1.35;letter-spacing:-.8px;margin-top:auto}
+  .side h1 em{font-style:normal;color:#FF8FA3}
+  .side p.lead{color:rgba(255,255,255,.7);margin-top:12px;max-width:420px}
+  .feats{list-style:none;display:grid;gap:10px;margin:32px 0 auto;max-width:420px}
+  .feats li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:14px}
+  .feats svg{width:20px;height:20px;flex:none;fill:none;stroke:#FF8FA3;stroke-width:2}
+  .side small.foot{color:rgba(255,255,255,.45);font-size:12.5px;margin-top:32px}
+
+  /* 오른쪽 폼 */
+  .main{display:grid;place-items:center;padding:40px 24px}
+  .card{width:min(420px,100%)}
+  .m-lockup{display:none}
+  .step-ind{display:flex;gap:6px;margin-bottom:22px}
+  .step-ind span{height:4px;flex:1;border-radius:4px;background:var(--line)}
+  .step-ind span.on{background:var(--red)}
+  h2{font-size:26px;letter-spacing:-.6px}
+  .desc{color:var(--sub);margin:6px 0 26px;font-size:14.5px}
+  .fld{display:grid;gap:6px;margin-bottom:14px}
+  .fld label{font-size:13.5px;font-weight:700}
+  .inp{position:relative}
+  .inp input{width:100%;height:52px;border:1.5px solid var(--line);border-radius:12px;padding:0 46px 0 14px;background:#fff;font-size:16px;font-weight:600;transition:border-color .15s,box-shadow .15s}
+  .inp input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(27,36,50,.08)}
+  .inp.err input{border-color:var(--red);box-shadow:0 0 0 4px rgba(228,0,43,.08)}
+  .inp .eye{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--sub);border-radius:8px}
+  .inp .eye:hover{background:var(--bg)}
+  .inp .eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+  .caps{font-size:12.5px;color:#B7791F;font-weight:700}
+  .row{display:flex;align-items:center;justify-content:space-between;margin:4px 0 20px;font-size:14px}
+  .chk{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
+  .chk input{width:18px;height:18px;accent-color:var(--red)}
+  .link{border:0;background:none;color:var(--sub);font-weight:700;cursor:pointer;text-decoration:underline;font-size:14px;padding:0}
+  .btn{width:100%;height:54px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:16.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s}
+  .btn:hover{background:var(--red-dark)}
+  .btn:disabled{background:#F3A5B4;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--ink);background:#fff}
+  .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .7s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .alert{border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
+  .alert svg{width:18px;height:18px;flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2}
+  .alert.red{background:var(--red-soft);color:var(--red-dark)}
+  .alert.info{background:#E7F1FB;color:#1D4E89}
+  .alert.ok{background:#E5F4E4;color:#1E6B34}
+  .otp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+  .otp input{width:100%;min-width:0;height:58px;border:1.5px solid var(--line);border-radius:12px;text-align:center;font-size:24px;font-weight:800;background:#fff}
+  .otp input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(27,36,50,.08)}
+  .otp.err input{border-color:var(--red)}
+  .timer{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin-bottom:20px}
+  .timer b{color:var(--red);font-variant-numeric:tabular-nums}
+  .meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px}
+  .meter span{height:4px;border-radius:4px;background:var(--line)}
+  .rules{list-style:none;display:grid;gap:4px;font-size:13px;color:var(--sub);margin:6px 0 14px}
+  .rules li::before{content:"○ "}
+  .rules li.ok{color:var(--won)}
+  .rules li.ok::before{content:"● "}
+  .help{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub);display:grid;gap:6px}
+  .help b{color:var(--ink)}
+  .demo{margin-top:16px;font-size:12.5px;color:var(--sub);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+  .back{display:inline-flex;align-items:center;gap:4px;margin-bottom:16px}
+  .qr{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+  .qr img{width:140px;height:140px;flex:none;border-radius:8px;background:var(--bg)}
+  .qr ol{margin-left:18px;font-size:13.5px;display:grid;gap:6px}
+  .secret{display:block;font:600 13px/1.5 ui-monospace,Consolas,monospace;background:var(--bg);padding:8px 10px;border-radius:8px;word-break:break-all;margin:4px 0 16px}
+  @media (max-width:420px){ .qr{flex-direction:column;align-items:flex-start} }
+
+  @media (max-width:900px){
+    .page{grid-template-columns:1fr}
+    .side{display:none}
+    .main{align-items:start;padding:28px 20px 40px}
+    .m-lockup{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+    .m-lockup .mark{height:32px;width:auto;display:block}
+    .m-lockup b{font-size:18px}
+    .m-lockup .div{width:1px;height:20px;background:var(--line)}
+    .m-lockup img{height:24px;width:auto}
+    h2{font-size:23px}
+  }
+  @media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="side" aria-hidden="true">
+    <div class="lockup"><img class="mark" src="images/kt-logo.png" alt=""><b>[브랜드명]</b></div>
+    <h1>매장 상담을<br><em>하나도 놓치지 않는</em><br>관리자 페이지</h1>
+    <p class="lead">KT 하이오더 공식 대리점 [브랜드명]의 상담·요금·홈페이지를 한곳에서 관리합니다.</p>
+    <ul class="feats">
+      <li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>비밀번호로 로그인하고, 인증 앱(구글 OTP 등)을 켠 계정은 6자리를 한 번 더 확인합니다</li>
+      <li><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>5번 틀리면 15분 동안 잠기고, 모든 시도가 기록됩니다</li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1시간 동안 사용하지 않으면 자동으로 로그아웃됩니다</li>
+    </ul>
+    <small class="foot">관리자 페이지는 검색에 노출되지 않으며, 모든 접속이 기록됩니다.</small>
+  </section>
+
+  <main class="main">
+    <div class="card">
+      <div class="m-lockup"><img class="mark" src="images/kt-logo.png" alt="KT"><b>[브랜드명]</b></div>
+      <div class="alert info" id="notice" hidden></div>
+      <div class="alert red" id="err" role="alert" hidden></div>
+
+      <!-- 첫 대표 계정 만들기 (관리자가 아무도 없을 때만) -->
+      <form id="s-setup" novalidate hidden>
+        <div class="step-ind"><span class="on"></span><span></span></div>
+        <h2>첫 대표 계정 만들기</h2>
+        <p class="desc">관리자 계정이 아직 없습니다. 카페24 환경변수에 넣은 <b>설정 키(ADMIN_PASSWORD)</b>를 아는 사람만 만들 수 있습니다. 이 화면은 한 번만 나옵니다.</p>
+        <div class="fld"><label for="sKey">설정 키</label><div class="inp"><input id="sKey" type="password" autocomplete="off" placeholder="카페24 환경변수 ADMIN_PASSWORD 값"></div></div>
+        <div class="fld"><label for="sName">이름</label><div class="inp"><input id="sName" autocomplete="name" placeholder="예: 다니엘경"></div></div>
+        <div class="fld"><label for="sEmail">로그인 이메일</label><div class="inp"><input id="sEmail" type="email" autocomplete="username" inputmode="email" placeholder="name@company.com"></div></div>
+        <div class="fld"><label for="sPw">비밀번호</label><div class="inp"><input id="sPw" type="password" autocomplete="new-password" placeholder="10자 이상">
+          <button class="eye" type="button" data-eye="sPw" aria-label="비밀번호 보기"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <div class="meter" id="meter"><span></span><span></span><span></span><span></span></div>
+          <ul class="rules" id="rules"><li data-r="len">10자 이상</li><li data-r="mix">영문과 숫자 모두 포함</li><li data-r="sym">특수문자 포함 (예: ! @ #)</li><li data-r="mail">이메일 아이디와 다르게</li></ul></div>
+        <div class="fld"><label for="sPw2">비밀번호 확인</label><div class="inp"><input id="sPw2" type="password" autocomplete="new-password" placeholder="한 번 더 입력"></div></div>
+        <button class="btn" type="submit">계정 만들고 인증 앱 등록하기</button>
+      </form>
+
+      <!-- 1단계: 이메일 · 비밀번호 -->
+      <form id="s-login" novalidate hidden>
+        <div class="step-ind"><span class="on"></span><span></span></div>
+        <h2>관리자 로그인</h2>
+        <p class="desc">관리자 이메일과 비밀번호를 입력하세요.</p>
+        <div class="fld"><label for="email">이메일</label><div class="inp"><input id="email" type="email" autocomplete="username" inputmode="email" placeholder="name@company.com" required></div></div>
+        <div class="fld"><label for="pw">비밀번호</label><div class="inp"><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" required>
+          <button class="eye" type="button" data-eye="pw" aria-label="비밀번호 보기"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <span class="caps" id="caps" hidden>Caps Lock이 켜져 있습니다</span></div>
+        <div class="row"><label class="chk"><input type="checkbox" id="remember"> 이메일 기억하기</label></div>
+        <button class="btn" type="submit" id="loginBtn">다음</button>
+        <div class="help">
+          <span><b>계정은 대표가 초대</b>해야 만들어집니다. 따로 가입하는 버튼은 없습니다.</span>
+          <span>비밀번호를 잊었거나 휴대폰을 바꿨다면 <b>대표에게 초기화</b>를 요청하세요.</span>
+        </div>
+      </form>
+
+      <!-- 인증 앱 등록 (처음 한 번) -->
+      <form id="s-enroll" novalidate hidden>
+        <div class="step-ind"><span class="on"></span><span class="on"></span></div>
+        <h2>인증 앱 등록</h2>
+        <p class="desc">처음 한 번만 하면 됩니다. 다음부터는 앱에 보이는 6자리만 입력하면 됩니다.</p>
+        <div class="qr"><img id="qrImg" alt="인증 앱 등록용 QR코드">
+          <ol><li>휴대폰에 <b>Google Authenticator</b> 또는 <b>Microsoft Authenticator</b> 설치</li><li>앱에서 <b>[+] → QR코드 스캔</b></li><li>앱에 생긴 6자리를 아래에 입력</li></ol></div>
+        <span style="font-size:13px;color:var(--sub)">QR을 찍을 수 없으면 앱에 이 키를 직접 입력하세요</span>
+        <code class="secret" id="secret"></code>
+        <div class="otp" id="otpE"></div>
+        <button class="btn" type="submit">등록하고 로그인</button>
+        <div class="help"><span>⚠️ 이 화면은 <b>다른 사람이 보지 않게</b> 해 주세요. QR코드는 비밀번호와 같습니다.</span></div>
+      </form>
+
+      <!-- 2단계: 인증 앱 6자리 -->
+      <form id="s-totp" novalidate hidden>
+        <button class="link back" type="button" id="backLogin">‹ 처음으로</button>
+        <div class="step-ind"><span class="on"></span><span class="on"></span></div>
+        <h2>인증번호 입력</h2>
+        <p class="desc">휴대폰의 <b>인증 앱</b>(구글 OTP 등)에 보이는 6자리를 입력하세요. 번호는 30초마다 바뀝니다.</p>
+        <div class="otp" id="otpT"></div>
+        <button class="btn" type="submit">로그인</button>
+        <div class="help"><span>휴대폰을 바꿨거나 앱을 지웠다면 <b>대표에게 '2단계 인증 초기화'</b>를 요청하세요.</span></div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: k => { try { localStorage.removeItem(k); } catch {} } };
+  const STEPS = ['s-setup', 's-login', 's-enroll', 's-totp'];
+  function show(id){ STEPS.forEach(s => $(s).hidden = s !== id); hideErr(); const f = $(id).querySelector('input'); f && setTimeout(() => f.focus(), 30); if (id === 's-enroll') loadEnroll(); }
+  function showErr(msg){ $('err').hidden = false; $('err').innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span></span>`; $('err').querySelector('span').textContent = msg; }
+  function hideErr(){ $('err').hidden = true; }
+  async function api(path, body){
+    const r = await fetch('/api/auth/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' } : { credentials: 'same-origin' });
+    const d = await r.json().catch(() => ({ ok: false, error: '서버에 연결할 수 없습니다.' }));
+    if (!r.ok || !d.ok) throw new Error(d.error || '요청을 처리하지 못했습니다.');
+    return d;
+  }
+  async function busy(btn, fn){ const t = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>확인 중'; try { return await fn(); } finally { btn.disabled = false; btn.innerHTML = t; } }
+  const go = next => next === 'done' ? location.replace('/manage') : show({ enroll: 's-enroll', totp: 's-totp', login: 's-login' }[next] || 's-login');
+
+  let TOKEN = '';
+  // 처음 열 때: 어떤 단계인지 서버에 물어봄
+  (async () => {
+    const reason = new URLSearchParams(location.search).get('reason');
+    if (reason) { $('notice').hidden = false; $('notice').textContent = reason === 'idle' ? '1시간 동안 사용하지 않아 안전을 위해 로그아웃되었습니다. 다시 로그인해 주세요.' : '로그아웃되었습니다.'; }
+    const saved = ls.get('adminEmail'); if (saved) { $('email').value = saved; $('remember').checked = true; }
+    // 초대·비밀번호 재설정 링크로 들어온 경우 (주소창에서 링크 값은 바로 지움)
+    TOKEN = new URLSearchParams(location.search).get('t') || '';
+    if (TOKEN) {
+      history.replaceState(null, '', '/login');
+      try {
+        const t = await api('token?t=' + encodeURIComponent(TOKEN));
+        const f = $('s-setup'), invite = t.kind === 'invite';
+        $('sKey').closest('.fld').hidden = true; $('sName').closest('.fld').hidden = true;
+        $('sEmail').value = t.email; $('sEmail').readOnly = true;
+        f.querySelector('h2').textContent = invite ? `${t.name}님, 환영합니다` : '비밀번호 다시 만들기';
+        f.querySelector('.desc').textContent = invite ? '로그인에 쓸 비밀번호를 만들어 주세요. 다음 화면에서 휴대폰 인증 앱을 등록합니다.' : '새 비밀번호를 만들어 주세요. 다른 곳에 로그인되어 있던 것은 모두 로그아웃됩니다.';
+        f.querySelector('.btn').textContent = invite ? '비밀번호 만들고 인증 앱 등록하기' : '비밀번호 바꾸고 로그인';
+        return show('s-setup');
+      } catch (e) { TOKEN = ''; show('s-login'); return showErr(e.message); }
+    }
+    try { const s = await api('state'); s.setupNeeded ? show('s-setup') : go(s.step); }
+    catch (e) { show('s-login'); showErr(e.message); }
+  })();
+
+  // 비밀번호 보기 · Caps Lock
+  document.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => { const i = $(b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; b.setAttribute('aria-label', i.type === 'password' ? '비밀번호 보기' : '비밀번호 숨기기'); });
+  $('pw').addEventListener('keyup', e => $('caps').hidden = !e.getModifierState?.('CapsLock'));
+
+  // 첫 대표 계정
+  const R = { len: v => v.length >= 10, mix: v => /[a-z]/i.test(v) && /\d/.test(v), sym: v => /[^a-z0-9]/i.test(v), mail: v => { const id = ($('sEmail').value.split('@')[0] || '').toLowerCase(); return !!v && !(id.length >= 3 && v.toLowerCase().includes(id)); } };
+  const rulesOk = v => Object.keys(R).filter(k => R[k](v));
+  function meter(){ const v = $('sPw').value, ok = rulesOk(v); document.querySelectorAll('#rules li').forEach(li => li.classList.toggle('ok', ok.includes(li.dataset.r))); const c = ['#E4002B', '#E0A526', '#2563EB', '#1E8E3E'][Math.max(0, ok.length - 1)]; document.querySelectorAll('#meter span').forEach((s, i) => s.style.background = i < ok.length && v ? c : ''); }
+  $('sPw').addEventListener('input', meter); $('sEmail').addEventListener('input', meter);
+  $('s-setup').addEventListener('submit', e => { e.preventDefault(); hideErr();
+    const pw = $('sPw').value;
+    if (rulesOk(pw).length < 4) return showErr('비밀번호 규칙 4가지를 모두 지켜 주세요.');
+    if (pw !== $('sPw2').value) return showErr('두 비밀번호가 다릅니다.');
+    busy(e.submitter, async () => {
+      try {
+        const d = TOKEN ? await api('token', { t: TOKEN, password: pw }) : await api('setup', { setupKey: $('sKey').value, name: $('sName').value, email: $('sEmail').value, password: pw });
+        $('sKey').value = $('sPw').value = $('sPw2').value = ''; TOKEN = ''; go(d.next);
+      }
+      catch (err) { showErr(err.message); }
+    });
+  });
+
+  // 1단계 로그인
+  $('s-login').addEventListener('submit', e => { e.preventDefault(); hideErr();
+    const em = $('email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return showErr('이메일 형식을 확인해 주세요.');
+    if (!$('pw').value) return showErr('비밀번호를 입력해 주세요.');
+    busy($('loginBtn'), async () => {
+      try { const d = await api('login', { email: em, password: $('pw').value }); $('pw').value = ''; if ($('remember').checked) ls.set('adminEmail', em); else ls.del('adminEmail'); go(d.next); }
+      catch (err) { $('pw').value = ''; $('pw').focus(); showErr(err.message); }
+    });
+  });
+
+  // 6자리 칸 (등록·로그인 공용)
+  function otpBoxes(wrap, form){
+    wrap.innerHTML = Array.from({ length: 6 }, (_, i) => `<input inputmode="numeric" ${i === 0 ? 'autocomplete="one-time-code" maxlength="6"' : 'maxlength="1"'} aria-label="인증번호 ${i + 1}번째">`).join('');
+    const boxes = [...wrap.querySelectorAll('input')];
+    boxes.forEach((b, i) => {
+      b.addEventListener('input', () => {
+        const d = b.value.replace(/\D/g, '');
+        if (d.length > 1) d.split('').slice(0, 6 - i).forEach((v, j) => boxes[i + j].value = v); else b.value = d;
+        const empty = boxes.findIndex(x => !x.value);
+        if (empty === -1) { boxes[5].focus(); form.requestSubmit(); } else if (b.value) boxes[Math.max(empty, Math.min(i + 1, 5))].focus();
+      });
+      b.addEventListener('keydown', e => { if (e.key === 'Backspace' && !b.value && boxes[i - 1]) boxes[i - 1].focus(); });
+      b.addEventListener('focus', () => b.select());
+    });
+    return { code: () => boxes.map(b => b.value).join(''), clear: () => { boxes.forEach(b => b.value = ''); boxes[0].focus(); } };
+  }
+  const oE = otpBoxes($('otpE'), $('s-enroll')), oT = otpBoxes($('otpT'), $('s-totp'));
+  let sending = false;
+  async function sendCode(o, btn){
+    if (sending) return; hideErr();
+    if (o.code().length < 6) return showErr('6자리를 모두 입력해 주세요.');
+    sending = true;
+    await busy(btn, async () => {
+      try { const d = await api('totp', { code: o.code() }); go(d.next); }
+      catch (err) { o.clear(); showErr(err.message); if (/다시 로그인|잠겼/.test(err.message)) setTimeout(() => show('s-login'), 1500); }
+    });
+    sending = false;
+  }
+  $('s-enroll').addEventListener('submit', e => { e.preventDefault(); sendCode(oE, $('s-enroll').querySelector('.btn')); });
+  $('s-totp').addEventListener('submit', e => { e.preventDefault(); sendCode(oT, $('s-totp').querySelector('.btn')); });
+  $('backLogin').onclick = () => { api('logout', {}).catch(() => {}); show('s-login'); };
+
+  async function loadEnroll(){
+    try { const d = await api('enroll'); $('qrImg').src = d.qr; $('secret').textContent = d.secret; }
+    catch (err) { showErr(err.message); }
+  }
+</script>
+</body>
+</html>
