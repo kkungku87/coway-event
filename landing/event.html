@@ -289,6 +289,77 @@ form label.l{display:grid;gap:5px;font-size:13px;font-weight:700}
 .payload dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
 .payload dt{color:var(--muted);white-space:nowrap}
 .payload dd{margin:0}
+/* 제휴카드 */
+/* 제휴카드 (C안: 위쪽 둥근 파란 패널에 카드, 아래는 흰 바탕에서 카드 선택) */
+.pcard{margin-top:30px;background:#fff;padding-bottom:30px}
+.pc-panel{background:linear-gradient(180deg,var(--grad-a),var(--grad-b));color:#fff;text-align:center;border-radius:0 0 36px 36px;padding-block:40px 64px}
+.pc-eyebrow{display:inline-block;background:var(--gold);color:#3a2a00;font-weight:900;font-size:13px;border-radius:999px;padding:5px 14px}
+.pcard h2{color:#fff;margin-top:12px;font-size:clamp(25px,7vw,31px);line-height:1.28;font-weight:900;letter-spacing:-1px}
+.pcard h2 em{font-style:normal;color:var(--gold)}
+.pc-sub{margin:8px auto 0;font-size:13px;opacity:.9;max-width:30em}
+.pc-stage{position:relative;height:230px;max-width:320px;margin:24px auto -122px;perspective:900px}
+.pc-card{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d}
+.pc-card img{display:block;max-width:min(100%,250px);max-height:100%;filter:drop-shadow(0 18px 20px rgba(10,40,100,.35))}
+.pc-max{position:absolute;right:-4px;bottom:6px;background:var(--sale);color:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 10px 18px rgba(200,40,30,.35);transform:rotate(-4deg);text-align:left;z-index:2}
+.pc-max small{display:block;font-size:11px;font-weight:700;opacity:.9}
+.pc-max b{font-size:21px;font-weight:900;letter-spacing:-.6px}
+.pc-lower{padding-top:136px;text-align:center}
+.pc-name{margin:0;font-size:15px;font-weight:900;color:var(--ink)}
+.pc-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pc-chips button{display:grid;gap:5px;justify-items:center;border:1.5px solid transparent;background:var(--pale);color:var(--ink);border-radius:14px;padding:10px 4px 9px;font-size:12px;font-weight:700;min-width:0}
+.pc-chips button i{display:grid;place-items:center;width:100%;height:64px}
+.pc-chips button i img{display:block;max-width:86%;max-height:64px;filter:drop-shadow(0 4px 6px rgba(20,50,110,.22))}
+.pc-chips button span{line-height:1.25}
+.pc-chips button b{color:var(--blue);font-size:12px}
+.pc-chips button[aria-pressed="true"]{background:#fff;border-color:var(--blue);box-shadow:var(--shadow)}
+.pc-chips button[aria-pressed="true"] b{color:var(--sale)}
+.pc-calc{margin-top:16px;background:#f5f9ff;border:1px solid var(--pale2);color:var(--ink);border-radius:18px;padding:16px;text-align:left}
+.pc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--label)}
+.pc-change{flex:none;border:1.5px solid var(--pale2);background:#fff;color:var(--blue);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.pc-flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px;margin-top:12px}
+.pc-flow small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.pc-flow s{font-size:16px;color:var(--muted)}
+.pc-flow i{font-style:normal;color:var(--blue);font-weight:900;font-size:20px;padding-bottom:2px}
+.pc-res b{font-size:26px;font-weight:900;color:var(--sale);letter-spacing:-.8px;line-height:1.1}
+.pc-save{margin:12px 0 0;background:var(--sale-soft);color:var(--sale);font-weight:900;font-size:13px;border-radius:10px;padding:8px 10px;text-align:center}
+.pc-calc select{margin-top:10px}
+.pc-note{margin:14px 2px 0;font-size:11px;line-height:1.7;color:var(--muted);text-align:left}
+
+/* ───── 모션 (모션 줄이기 설정이면 모두 끔, 화면 밖 구간은 멈춤) ───── */
+@media (prefers-reduced-motion: no-preference){
+  .slide.on .txt>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .slide.on .txt>*:nth-child(2){animation-delay:.08s}.slide.on .txt>*:nth-child(3){animation-delay:.16s}.slide.on .txt>*:nth-child(4){animation-delay:.24s}
+  .slide.on .hero{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) both,float 4.2s ease-in-out .9s infinite}
+  .slide.on .sticker{animation:pop .6s .5s cubic-bezier(.3,1.6,.5,1) both,wobble 3.4s ease-in-out 1.2s infinite}
+  .slide.on .glow{animation:breathe 4.2s ease-in-out infinite}
+  .pill b{display:inline-block;animation:tick 1.6s ease-in-out infinite}
+  .btn.sale{position:relative;overflow:hidden}
+  .btn.sale::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.8s ease-in-out infinite}
+  .perk .ico svg{animation:float 3.6s ease-in-out infinite}
+  .perk:nth-child(2) .ico svg{animation-delay:.4s}.perk:nth-child(3) .ico svg{animation-delay:.8s}.perk:nth-child(4) .ico svg{animation-delay:1.2s}.perk:nth-child(5) .ico svg{animation-delay:1.6s}
+  .g-bow{animation:wobble 3s ease-in-out infinite;transform-origin:50% 80%}
+  .save{animation:glowpulse 2.4s ease-in-out infinite}
+  .qb.kakao svg{animation:nudge 3s ease-in-out infinite}
+  .pc-card{animation:float 4.5s ease-in-out infinite}
+  .pc-card.flip{animation:flipIn .7s cubic-bezier(.2,.7,.2,1) both,float 4.5s ease-in-out .7s infinite}
+  .pc-max{animation:wobble 3.6s ease-in-out infinite}
+  .hot,.pc-chips button,.g-grid li,.qb,.hb{transition:transform .2s ease,box-shadow .2s ease}
+  .hot:active,.pc-chips button:active,.g-grid li:active,.qb:active,.hb:active,.btn:active{transform:scale(.97)}
+  .rv{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{opacity:0;transform:translate(-50%,24px) scale(.92)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes pop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@keyframes wobble{0%,100%{rotate:0deg}25%{rotate:-4deg}75%{rotate:4deg}}
+@keyframes breathe{0%,100%{opacity:.75;scale:1}50%{opacity:1;scale:1.06}}
+@keyframes tick{0%,100%{transform:none}50%{transform:scale(1.15)}}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,82,71,0)}50%{box-shadow:0 0 0 5px rgba(255,82,71,.14)}}
+@keyframes nudge{0%,80%,100%{transform:none}86%{transform:rotate(-12deg) scale(1.1)}92%{transform:rotate(10deg) scale(1.1)}}
+@keyframes flipIn{from{opacity:.2;transform:rotateY(-70deg) translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes sweep{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @media (max-width:360px){.row,.hot{grid-template-columns:38% 1fr}.pic{min-height:150px}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -399,6 +470,36 @@ form label.l{display:grid;gap:5px;font-size:13px;font-weight:700}
     <button class="btn sale" type="button" data-open-sheet>사은품 고르고 상담받기</button>
     <p class="g-note">※ 사은품은 1가지만 고를 수 있으며, 제품별로 고를 수 있는 목록이 다릅니다.<br>※ 사은품은 순차 배송되며 구성은 시기에 따라 바뀔 수 있습니다.</p>
   </div>
+</section>
+
+<!-- 제휴카드: 카드를 고르면 '할인 끝난 뒤 월 렌탈료'가 얼마로 내려가는지 계산 -->
+<section class="pcard" aria-labelledby="pcTitle">
+ <div class="pc-panel"><div class="wrap">
+  <span class="pc-eyebrow">이달의 PLUS 혜택</span>
+  <h2 id="pcTitle">제휴카드로 매달<br><em>최대 3만원</em> 더 할인</h2>
+  <p class="pc-sub">코웨이 제휴카드로 렌탈료를 자동이체하면, 카드사 할인이 매달 추가로 적용돼요.</p>
+  <div class="pc-stage" aria-live="polite">
+    <div class="pc-card" id="pcCard"></div>
+    <div class="pc-max"><small>최대 할인</small><b class="num" id="pcMax">월 30,000원</b></div>
+  </div>
+ </div></div>
+ <div class="wrap pc-lower">
+  <p class="pc-name" id="pcName">코웨이 신한카드</p>
+  <div class="pc-chips" id="pcChips" role="group" aria-label="제휴카드 고르기"></div>
+
+  <div class="pc-calc">
+    <div class="pc-row"><span id="pcModel">아이콘 정수기 3 · 7년 · 자가관리</span><button type="button" class="pc-change" data-pc-model>제품 바꾸기</button></div>
+    <div class="pc-flow num">
+      <div><small>할인 끝난 뒤 월 렌탈료</small><s id="pcBase">월 26,900원</s></div>
+      <i aria-hidden="true">→</i>
+      <div class="pc-res"><small>카드 할인 최대 적용 시</small><b id="pcRes">월 0원</b></div>
+    </div>
+    <p class="pc-save num" id="pcSave">1년이면 최대 322,800원 아껴요</p>
+    <select class="field-in" id="pcSelect" aria-label="계산할 제품" hidden></select>
+  </div>
+
+  <p class="pc-note">※ 할인 금액은 카드사 <b>전월 이용실적 구간</b>에 따라 다르며, 위 금액은 가장 높은 구간 기준입니다.<br>※ 카드 신규 발급 조건, 할인 한도는 카드사마다 다르고 매월 바뀔 수 있어요. 상담 때 조건에 맞는 카드를 추천해 드려요.</p>
+ </div>
 </section>
 
 <section class="sec"><div class="wrap">
@@ -655,8 +756,76 @@ document.addEventListener('submit', e=>{ e.preventDefault(); if(e.target.id==='q
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !sheet.hidden) closeSheet(); });
 
 /* 광고별 첫 배너: 운영 주소 ?b=ice, 시안 링크 #ice */
+/* ───────── 제휴카드 (2026년 12월 기준 · 카드사 최대 할인액, 매월 바뀔 수 있음) ─────────
+   카드 이미지: 코웨이 본사 제휴카드 안내 페이지(coway.com/event/alliance/list)의 원본 */
+const CARDS = [
+  {id:'shinhan', bank:'신한카드', name:'코웨이 신한카드', max:30000},
+  {id:'nh', bank:'NH농협카드', name:'코웨이 NH 올원카드', max:30000},
+  {id:'hyundai', bank:'현대카드', name:'coway-현대카드 M Edition3', max:25000},
+  {id:'hana', bank:'하나카드', name:'마이 코웨이 하나카드', max:25000},
+  {id:'samsung', bank:'삼성카드', name:'코웨이 삼성카드', max:24000},
+  {id:'lotte', bank:'롯데카드', name:'코웨이 롯데카드', max:24000},       // 본사 안내 기준 (최대 2.4만원)
+  {id:'woori', bank:'우리카드', name:'코웨이 ICON 우리카드', max:23000},
+  {id:'ibk', bank:'IBK기업은행', name:'코웨이 IBK카드', max:23000},
+  {id:'kb', bank:'KB국민카드', name:'KB국민 코웨이Ⅱ카드', max:20000}     // 본사 안내 기준 (최대 2만원)
+];   // 카드 이미지는 모두 가로형으로 통일 (세로형 카드는 왼쪽으로 90° 돌림)
+let cardSel = 'shinhan', pcShowSelect = false;
+function renderCardChips(){
+  document.getElementById('pcChips').innerHTML = CARDS.map(c=>`<button type="button" data-card="${c.id}" aria-pressed="${c.id===cardSel}">
+    <i><img src="img/card-${c.id}.png" alt="" loading="lazy"></i><span>${c.bank}</span><b class="num">최대 ${c.max/10000}만원</b></button>`).join('');
+}
+let countRaf = 0;
+function countTo(el, to){   // 숫자가 올라가는 효과 (끝나면 멈춤, 모션 줄이기면 바로 표시)
+  cancelAnimationFrame(countRaf);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = `월 ${won(to)}`; return; }
+  const t0 = performance.now(), from = 0;
+  const step = t => { const k = Math.min(1,(t-t0)/600), v = Math.round((from+(to-from)*(1-Math.pow(1-k,3)))/100)*100;
+    el.textContent = `월 ${won(v)}`; if(k<1) countRaf = requestAnimationFrame(step); };
+  countRaf = requestAnimationFrame(step);
+}
+function renderCard(flip){
+  const c = CARDS.find(x=>x.id===cardSel), card = document.getElementById('pcCard');
+  card.className = 'pc-card';
+  card.innerHTML = `<img src="img/card-${c.id}.png" alt="${c.name}">`;
+  document.getElementById('pcName').textContent = c.name;
+  if(flip){ void card.offsetWidth; card.classList.add('flip'); }   // 카드를 바꿀 때마다 뒤집히며 들어옴
+  countTo(document.getElementById('pcMax'), c.max);
+  const id = picked || 'icon3', q = quote(byId(id), state[id]);
+  const res = Math.max(0, q.after - c.max);
+  document.getElementById('pcModel').textContent = `${q.model} · ${q.years}년 · ${q.care}`;
+  document.getElementById('pcBase').textContent = `월 ${won(q.after)}`;
+  document.getElementById('pcRes').textContent = `월 ${won(res)}`;
+  document.getElementById('pcSave').textContent = `카드 할인만으로 1년이면 최대 ${won((q.after-res)*12)} 아껴요`;
+  const sel = document.getElementById('pcSelect'); sel.hidden = !pcShowSelect;
+  if(pcShowSelect && !sel.options.length) sel.innerHTML = modelOptions(id).replace('<option value="">관심 제품 (모르면 추천받기)</option>','');
+  if(pcShowSelect) sel.value = id;
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-card],[data-pc-model]'); if(!b) return;
+  if(b.dataset.card){ cardSel = b.dataset.card; renderCardChips(); renderCard(true); document.querySelector(`[data-card="${cardSel}"]`)?.focus(); }
+  else { pcShowSelect = !pcShowSelect; renderCard(false); if(pcShowSelect) document.getElementById('pcSelect').focus(); }
+});
+document.addEventListener('change', e=>{ if(e.target.id==='pcSelect'){ picked = e.target.value; renderDock(); renderTop3(); } });
+const _renderDock = renderDock;
+renderDock = function(){ _renderDock(); if(document.getElementById('pcCard')) renderCard(false); };
+
+/* ───────── 스크롤 모션: 화면에 들어올 때 살짝 떠오름 (처음 화면에 보이는 부분은 그대로) ───────── */
+function setupMotion(){
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sel = '.quick .wrap>div,.perks h2,.perk,.sec h2,.hot,.g-best,.g-grid li,.g-more,.g-flow,.pcard h2,.pc-stage,.pc-chips button,.pc-calc,.steps li,.faq,.last h2,.last-alt';
+  const items = [...document.querySelectorAll(sel)].filter(el=>el.getBoundingClientRect().top > innerHeight);
+  const io = new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) return;
+    const el = en.target, sibs = [...el.parentElement.children].filter(x=>x.matches(sel));
+    el.style.animationDelay = `${Math.min(sibs.indexOf(el),5)*70}ms`; el.classList.add('rv'); io.unobserve(el); }), { rootMargin:'0px 0px -8% 0px' });
+  items.forEach(el=>io.observe(el));
+  // 반복 모션은 화면에 보이는 구간만 (배너·혜택·사은품·카드)
+  const pause = new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('off', !en.isIntersecting)));
+  document.querySelectorAll('.banner,.perks,.gift,.pcard,.top3').forEach(el=>pause.observe(el));
+}
+
 const want = new URLSearchParams(location.search).get('b') || location.hash.slice(1);
 renderBanners(); renderAll();
 document.getElementById('qModel').innerHTML = modelOptions(null);
 go(Math.max(0, BANNERS.findIndex(b=>b.key===want))); auto();
+renderCardChips(); renderCard(false); setupMotion();
 </script>

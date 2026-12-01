@@ -1,0 +1,173 @@
+<title>제휴카드 섹션 시안 3종</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 비교 보드: 같은 제휴카드 섹션을 배경 톤만 바꿔 3개. 이벤트 페이지 색(파랑 #3E8EF0, 연파랑, 코랄, 노랑)에서만 고름 */
+:root{
+  color-scheme:light;
+  --grad-a:#5eaaf7; --grad-b:#3e8ef0; --blue:#3e8ef0; --blue-deep:#2a6fd6; --ink:#1b1c1f; --label:#4a5568; --muted:#6b7480;
+  --pale:#e6f1fd; --pale2:#cfe3fb; --line:#e3ebf5; --board:#eef2f7; --sale:#ff5247; --sale-soft:#fff0ee; --gold:#ffe066;
+  --shadow:0 8px 18px rgba(20,60,140,.12);
+  --font:"Pretendard Variable","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--board);color:var(--ink);font:15px/1.6 var(--font);word-break:keep-all;-webkit-font-smoothing:antialiased}
+.board{max-width:1240px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.board>header h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.8px;text-wrap:balance}
+.board>header p{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:66ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;margin-top:22px;align-items:start}
+.col{min-width:0}
+.meta{margin-bottom:10px}
+.meta b{display:inline-block;background:var(--ink);color:#fff;font-weight:900;font-size:12px;border-radius:6px;padding:2px 8px}
+.meta h2{margin:6px 0 2px;font-size:18px;font-weight:900;letter-spacing:-.5px}
+.meta p{margin:0;font-size:13px;color:var(--muted)}
+.phone{max-width:390px;margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(20,40,80,.16);border:6px solid #1b1c1f;background:#fff}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* 섹션 공통 */
+.sec{padding:40px 18px 30px;text-align:center}
+.eyebrow{display:inline-block;font-weight:900;font-size:13px;border-radius:999px;padding:5px 14px}
+.sec h3{margin:12px 0 0;font-size:28px;line-height:1.28;font-weight:900;letter-spacing:-1px;text-wrap:balance}
+.sec h3 em{font-style:normal}
+.sub{margin:8px auto 0;font-size:13px;max-width:28em}
+.stage{position:relative;margin:24px auto 0;max-width:300px;perspective:900px}
+.big{display:block;width:100%;aspect-ratio:1.59;border-radius:16px;overflow:hidden;box-shadow:0 18px 34px rgba(20,50,110,.28);transform-style:preserve-3d;background:#fff}
+.big img{display:block;width:100%;height:100%;object-fit:cover}
+.big.flip{animation:flipIn .7s cubic-bezier(.2,.7,.2,1) both}
+.maxb{position:absolute;right:-10px;bottom:-16px;background:var(--sale);color:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 10px 18px rgba(200,40,30,.3);transform:rotate(-4deg);text-align:left}
+.maxb small{display:block;font-size:11px;font-weight:700;opacity:.9}
+.maxb b{font-size:21px;font-weight:900;letter-spacing:-.6px}
+.cardname{margin-top:26px;font-size:14px;font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.chips button{display:grid;gap:5px;justify-items:center;border-radius:14px;padding:8px 5px 9px;min-width:0;font-size:11.5px;font-weight:700;line-height:1.25;transition:transform .2s}
+.chips button:active{transform:scale(.96)}
+.chips img{display:block;width:100%;aspect-ratio:1.59;object-fit:cover;border-radius:6px;box-shadow:0 3px 8px rgba(20,50,110,.2)}
+.chips b{font-size:12px}
+.calc{margin-top:16px;background:#fff;color:var(--ink);border-radius:18px;padding:16px;text-align:left}
+.calc .row{font-size:13px;font-weight:700;color:var(--label)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px;margin-top:10px}
+.flow small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.flow s{font-size:16px;color:var(--muted)}
+.flow i{font-style:normal;color:var(--blue);font-weight:900;font-size:20px}
+.flow .res b{font-size:26px;font-weight:900;color:var(--sale);letter-spacing:-.8px;line-height:1.1}
+.save{margin:12px 0 0;background:var(--sale-soft);color:var(--sale);font-weight:900;font-size:13px;border-radius:10px;padding:8px 10px;text-align:center}
+.note{margin:14px 2px 0;font-size:11px;line-height:1.7;text-align:left}
+
+/* A. 라이트 블루: 혜택 섹션(파랑)과 사은품 섹션(연파랑) 사이의 밝은 톤 */
+.vA{background:linear-gradient(180deg,#f5faff 0%,#e3effd 100%)}
+.vA .eyebrow{background:var(--blue);color:#fff}
+.vA h3 em{color:var(--blue)}
+.vA .sub,.vA .note{color:var(--muted)}
+.vA .chips button{background:#fff;border:1.5px solid transparent;color:var(--ink);box-shadow:var(--shadow)}
+.vA .chips b{color:var(--blue)}
+.vA .chips button[aria-pressed="true"]{border-color:var(--blue);background:#f2f8ff}
+.vA .calc{box-shadow:var(--shadow)}
+
+/* B. 브랜드 블루: '고객님께 드리는 특별한 혜택' 섹션과 같은 파랑 그라데이션 */
+.vB{background:linear-gradient(180deg,var(--grad-a),var(--grad-b));color:#fff}
+.vB .eyebrow{background:#fff;color:var(--blue)}
+.vB h3 em{color:var(--gold)}
+.vB .sub,.vB .note{color:rgba(255,255,255,.88)}
+.vB .chips button{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.vB .chips b{color:var(--gold)}
+.vB .chips button[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.vB .chips button[aria-pressed="true"] b{color:var(--sale)}
+.vB .calc{box-shadow:0 12px 24px rgba(10,40,100,.25)}
+
+/* C. 화이트 + 파란 패널: 위쪽 파란 둥근 패널에 카드, 아래는 흰 바탕 */
+.vC{background:#fff;padding:0 0 30px}
+.vC .panel{background:linear-gradient(180deg,var(--grad-a),var(--grad-b));color:#fff;border-radius:0 0 36px 36px;padding:40px 18px 64px}
+.vC .eyebrow{background:var(--gold);color:#3a2a00}
+.vC h3 em{color:var(--gold)}
+.vC .sub{color:rgba(255,255,255,.9)}
+.vC .stage{margin-bottom:-110px}
+.vC .lower{padding:126px 18px 0}
+.vC .cardname{margin-top:0}
+.vC .chips button{background:var(--pale);border:1.5px solid transparent;color:var(--ink)}
+.vC .chips b{color:var(--blue)}
+.vC .chips button[aria-pressed="true"]{background:#fff;border-color:var(--blue);box-shadow:var(--shadow)}
+.vC .calc{background:#f5f9ff;border:1px solid var(--pale2)}
+.vC .note{color:var(--muted)}
+
+@keyframes flipIn{from{opacity:.2;transform:rotateY(-70deg) translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media (prefers-reduced-motion: no-preference){.big{animation:float 4.5s ease-in-out infinite}.big.flip{animation:flipIn .7s cubic-bezier(.2,.7,.2,1) both,float 4.5s ease-in-out .7s infinite}}
+
+/* 비교 표 */
+.cmp{margin-top:34px;background:#fff;border-radius:18px;padding:18px;box-shadow:var(--shadow);overflow-x:auto}
+.cmp h2{margin:0 0 10px;font-size:18px;font-weight:900}
+.cmp table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.cmp th,.cmp td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{color:var(--muted);font-weight:700;white-space:nowrap}
+.cmp td b{color:var(--blue)}
+</style>
+
+<div class="board">
+  <header>
+    <h1>제휴카드 섹션 · 배경 톤 시안 3종</h1>
+    <p>보내주신 카드 이미지를 그대로 쓰고, 배경 톤만 이벤트 페이지 색에 맞춰 3가지로 만들었습니다. 각 시안에서 카드를 눌러 보면 할인 계산이 바뀝니다 (아이콘 정수기 3 · 7년 · 자가관리 기준).</p>
+  </header>
+  <div class="cols">
+    <section class="col"><div class="meta"><b>A</b><h2>라이트 블루</h2><p>밝은 하늘색 바탕에 흰 카드 타일. 앞뒤 섹션과 가장 부드럽게 이어집니다.</p></div>
+      <div class="phone"><div class="sec vA" data-v="A"></div></div></section>
+    <section class="col"><div class="meta"><b>B</b><h2>브랜드 블루</h2><p>위쪽 '특별한 혜택' 섹션과 같은 파랑 그라데이션. 카드 색이 가장 또렷하게 떠 보입니다.</p></div>
+      <div class="phone"><div class="sec vB" data-v="B"></div></div></section>
+    <section class="col"><div class="meta"><b>C</b><h2>화이트 + 파란 패널</h2><p>위쪽 둥근 파란 패널에 카드를 걸치고, 아래는 흰 바탕에 카드 선택. 쇼핑몰처럼 정돈된 느낌입니다.</p></div>
+      <div class="phone"><div class="sec vC" data-v="C"></div></div></section>
+  </div>
+
+  <section class="cmp" aria-labelledby="tcmp">
+    <h2 id="tcmp">세 시안 비교</h2>
+    <table>
+      <thead><tr><th></th><th>A 라이트 블루</th><th>B 브랜드 블루</th><th>C 화이트 + 파란 패널</th></tr></thead>
+      <tbody>
+        <tr><th>앞뒤 섹션과의 연결</th><td>사은품(연파랑) 다음이라 자연스럽게 이어짐</td><td>위 '특별한 혜택'과 같은 색이라 반복감이 있음</td><td>파랑과 흰색이 번갈아 리듬이 생김</td></tr>
+        <tr><th>카드 이미지 돋보임</th><td>보통 (밝은 카드는 바탕과 비슷)</td><td>가장 또렷함</td><td>큰 카드는 또렷, 작은 카드는 연파랑 타일 위</td></tr>
+        <tr><th>할인 강조</th><td>파란 제목 + 빨간 배지</td><td>노란 제목 + 빨간 배지</td><td>노란 제목 + 빨간 배지</td></tr>
+        <tr><th>추천</th><td colspan="3"><b>C</b>를 추천합니다. 바로 위 사은품 섹션이 연파랑이라 A는 구분이 약하고, B는 위쪽 혜택 섹션과 같은 파랑이 반복됩니다. C는 파란 패널로 시선을 모은 뒤 흰 바탕에서 카드를 고르게 해, 화려함과 정돈된 느낌을 같이 가져갑니다.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+const CARDS = [
+  {id:'shinhan', name:'코웨이 신한카드', max:30000}, {id:'kb', name:'코웨이 KB국민Ⅱ카드', max:30000}, {id:'nh', name:'코웨이 NH 올원카드', max:30000},
+  {id:'lotte', name:'코웨이 롯데카드', max:27000}, {id:'hyundai', name:'코웨이 현대 M Edition3', max:25000}, {id:'hana', name:'코웨이 하나카드', max:25000},
+  {id:'samsung', name:'코웨이 삼성카드', max:24000}, {id:'woori', name:'코웨이 ICON 우리카드', max:23000}, {id:'ibk', name:'코웨이 IBK카드', max:23000}
+];
+const AFTER = 26900, won = n => n.toLocaleString('ko-KR') + '원';
+const short = n => n.replace('코웨이 ', '').replace('카드', '').replace(' M Edition3', '').replace('ICON ', '');
+function head(v){
+  return `<span class="eyebrow">이달의 PLUS 혜택</span>
+    <h3>제휴카드로 매달<br><em>최대 3만원</em> 더 할인</h3>
+    <p class="sub">코웨이 제휴카드로 렌탈료를 자동이체하면 카드사 할인이 매달 추가로 적용돼요.</p>`;
+}
+function stage(c, flip){ return `<div class="stage"><span class="big${flip?' flip':''}"><img src="img/card-${c.id}.png" alt="${c.name}"></span>
+    <div class="maxb"><small>최대 할인</small><b class="num">월 ${won(c.max)}</b></div></div>`; }
+function lower(c, sel){
+  const res = Math.max(0, AFTER - c.max);
+  return `<div class="cardname">${c.name}</div>
+    <div class="chips" role="group" aria-label="제휴카드 고르기">${CARDS.map(x=>`<button type="button" data-card="${x.id}" aria-pressed="${x.id===sel}"><img src="img/card-${x.id}.png" alt=""><span>${short(x.name)}</span><b class="num">최대 ${x.max/10000}만원</b></button>`).join('')}</div>
+    <div class="calc"><div class="row">아이콘 정수기 3 · 7년 · 자가관리</div>
+      <div class="flow num"><div><small>할인 끝난 뒤 월 렌탈료</small><s>월 ${won(AFTER)}</s></div><i aria-hidden="true">→</i><div class="res"><small>카드 할인 최대 적용 시</small><b>월 ${won(res)}</b></div></div>
+      <p class="save num">카드 할인만으로 1년이면 최대 ${won((AFTER-res)*12)} 아껴요</p></div>
+    <p class="note">※ 할인 금액은 카드사 전월 이용실적 구간에 따라 다르며, 위 금액은 가장 높은 구간 기준입니다. 카드 프로모션은 매월 바뀔 수 있어요.</p>`;
+}
+function render(el, sel, flip){
+  const c = CARDS.find(x=>x.id===sel), v = el.dataset.v;
+  el.innerHTML = v === 'C'
+    ? `<div class="panel">${head(v)}${stage(c, flip)}</div><div class="lower">${lower(c, sel)}</div>`
+    : `${head(v)}${stage(c, flip)}${lower(c, sel)}`;
+}
+document.querySelectorAll('.sec').forEach(el=>render(el, 'shinhan', false));
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-card]'); if(!b) return;
+  const el = b.closest('.sec'); render(el, b.dataset.card, true);
+  el.querySelector(`[data-card="${b.dataset.card}"]`)?.focus();
+});
+</script>
