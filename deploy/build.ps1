@@ -21,7 +21,11 @@ Copy-Item (Join-Path $web 'event.html') (Join-Path $out 'public\index.html')
 foreach ($f in 'privacy.html','terms.html','thanks.html','login.html') { Copy-Item (Join-Path $web $f) (Join-Path $out 'public') }
 Copy-Item (Join-Path $web 'data\products.js') (Join-Path $out 'public\data')
 # 페이지에서 실제로 쓰는 사진만 (제품 투명 PNG 20장 + 사은품 8장)
-Get-ChildItem (Join-Path $web 'img') -File | Where-Object { $_.Extension -eq '.png' -or $_.Name -like 'g-*.jpg' } | Copy-Item -Destination (Join-Path $out 'public\img')
+# 사진은 WebP만 올림 (원본 PNG·JPG는 landing\img 에 보관만, 페이지는 쓰지 않음)
+Get-ChildItem (Join-Path $web 'img') -File -Filter *.webp | Copy-Item -Destination (Join-Path $out 'public\img')
+# 색상별 제품 사진 (img\c\제품-기능-색상.webp)
+New-Item -ItemType Directory -Force (Join-Path $out 'public\img\c') | Out-Null
+Copy-Item (Join-Path $web 'img\c\*.webp') (Join-Path $out 'public\img\c')
 
 $robots = if ($AllowIndexing) { "User-agent: *`nAllow: /`nDisallow: /manage`nDisallow: /thanks`nDisallow: /api/" } else { "User-agent: *`nDisallow: /" }
 Set-Content -Path (Join-Path $out 'public\robots.txt') -Value $robots -Encoding ascii -NoNewline

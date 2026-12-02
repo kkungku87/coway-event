@@ -154,6 +154,19 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .pic .none{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center;line-height:1.3}
 .flag{position:absolute;z-index:1;left:10px;top:10px;font-size:11px;font-weight:900;color:#fff;background:var(--ink);border-radius:999px;padding:3px 10px}
 .flag em{font-style:normal;color:var(--gold)}
+/* 색상 선택 */
+.sw{margin:0 0 7px}
+.swl{display:block;font-size:11.5px;color:var(--muted)}
+.swl b{color:var(--ink);font-weight:700}
+.swr{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.dot{position:relative;width:24px;height:24px;border-radius:50%;border:0;padding:0;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer;transition:transform .15s}
+.dot.lt{box-shadow:inset 0 0 0 1.5px #cdd5df}
+.dot[aria-pressed="true"]{outline:2px solid var(--blue);outline-offset:2px}
+.dot[aria-pressed="true"]::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.45)}
+.dot.lt[aria-pressed="true"]::after{color:var(--ink);text-shadow:none}
+.dot:active{transform:scale(.9)}
+.hpanel .sw{margin:0}
+.pic img,.hot .ph img,.stage img{transition:opacity .25s}
 /* 가로로 긴 제품(매트리스)은 사진을 카드 폭 전체로 */
 .item.wide .row{grid-template-columns:1fr;gap:12px}
 .item.wide .pic{min-height:0;aspect-ratio:16/9}
@@ -450,16 +463,16 @@ form label.l{display:grid;gap:5px;font-size:13px;font-weight:700}
   </div></div>
   <div class="wrap">
     <div class="g-best">
-      <img src="img/g-nespresso.jpg" alt="네스프레소 버츄오 플러스" loading="lazy">
+      <img src="img/g-nespresso.webp" alt="네스프레소 버츄오 플러스" loading="lazy">
       <div><span class="badge">추천</span><strong>네스프레소<br>버츄오 플러스</strong><p>이번 달 추천 사은품</p></div>
     </div>
     <ul class="g-grid">
-      <li><img src="img/g-cuckoo.jpg" alt="" loading="lazy"><span>주방</span><b>쿠쿠 6인용 압력밥솥</b></li>
-      <li><img src="img/g-airfryer.jpg" alt="" loading="lazy"><span>주방</span><b>롯데 15L 에어프라이어</b></li>
-      <li><img src="img/g-samsung.jpg" alt="" loading="lazy"><span>주방</span><b>삼성 그릴프라이 전자레인지</b></li>
-      <li><img src="img/g-robot.jpg" alt="" loading="lazy"><span>생활</span><b>기펠 로봇청소기</b></li>
-      <li><img src="img/g-tefal.jpg" alt="" loading="lazy"><span>주방</span><b>테팔 매직핸즈 9p</b></li>
-      <li><img src="img/g-blanket.jpg" alt="" loading="lazy"><span>생활</span><b>알레르망 차렵이불</b></li>
+      <li><img src="img/g-cuckoo.webp" alt="" loading="lazy"><span>주방</span><b>쿠쿠 6인용 압력밥솥</b></li>
+      <li><img src="img/g-airfryer.webp" alt="" loading="lazy"><span>주방</span><b>롯데 15L 에어프라이어</b></li>
+      <li><img src="img/g-samsung.webp" alt="" loading="lazy"><span>주방</span><b>삼성 그릴프라이 전자레인지</b></li>
+      <li><img src="img/g-robot.webp" alt="" loading="lazy"><span>생활</span><b>기펠 로봇청소기</b></li>
+      <li><img src="img/g-tefal.webp" alt="" loading="lazy"><span>주방</span><b>테팔 매직핸즈 9p</b></li>
+      <li><img src="img/g-blanket.webp" alt="" loading="lazy"><span>생활</span><b>알레르망 차렵이불</b></li>
     </ul>
     <p class="g-more">+ 하임셰프 식기건조기 외 70여 가지 더 있어요</p>
     <ol class="g-flow" aria-label="사은품 받는 순서">
@@ -572,7 +585,16 @@ let cat = 'water', open = null, picked = null, openTop = null;
 
 /* ───────── 화면 그리기 ───────── */
 function dday(){ const d = Math.ceil((DEADLINE - new Date())/864e5); return d>0 ? `D-${d}` : '마감'; }
-function img(src, alt){ return src ? `<img src="${src}" alt="${alt}" loading="lazy">` : `<span class="none">사진<br>준비 중</span>`; }
+function img(src, alt){ return src ? `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">` : `<span class="none">사진<br>준비 중</span>`; }
+/* 색상 사진 미리 받기: 손가락이 색상 줄에 닿거나 마우스를 올리면 그 제품의 다른 색상 사진을 먼저 받아 둠 (누르는 순간 바로 바뀜) */
+const preloaded = new Set();
+function preloadColors(id){
+  if(preloaded.has(id)) return; preloaded.add(id);
+  ((D.colors||{})[id]||[]).forEach(c=>c.i.forEach(src=>{ const im = new Image(); im.decoding = 'async'; im.src = src; }));
+}
+['pointerover','touchstart','focusin'].forEach(ev=>document.addEventListener(ev, e=>{
+  const row = e.target.closest && e.target.closest('.swr'); if(row){ const b = row.querySelector('[data-m]'); if(b) preloadColors(b.dataset.m); }
+}, {passive:true}));
 
 function renderBanners(){
   const list = BANNERS.map(b=>{ const q = quote(byId(b.model), state[b.model]);
@@ -587,7 +609,7 @@ function renderBanners(){
         <div class="now num"><b>월 ${won(q.promo)}</b><span>${q.months}개월</span></div></div>
       <div class="art" aria-hidden="true"><div class="glow"></div>
         <div class="podium"><div class="top"></div><div class="side"></div></div>
-        <img class="hero" src="${q.img}" alt="">
+        <img class="hero" src="${q.img}" alt="" width="240" height="240" decoding="async" ${b===BANNERS[0]?'fetchpriority="high"':''}>
         <div class="sticker"><div>${b.sticker}</div></div></div></div></div>`; });
   document.getElementById('slides').innerHTML = list.join('');
   document.getElementById('dots').innerHTML = BANNERS.map((b,i)=>`<button type="button" aria-label="${i+1}번째 배너" data-slide="${i}"></button>`).join('');
@@ -613,6 +635,7 @@ function renderTop3(){
         <button class="hb pick${isSel?' on':''}" type="button" data-select="${m.id}" aria-pressed="${isSel}">${isSel?'✓ 선택한 제품':'이 제품 선택'}</button>
       </div>
       ${isOpen?`<div class="hpanel">
+        ${swatches(m,s)}
         ${m.types.length>1?`<div class="fld"><span class="lab">기능</span>${seg(m.id,'type',m.types.map((x,i)=>({v:i,l:x.label})),s.type)}</div>`:''}
         <div class="fld"><span class="lab">약정 기간</span>${seg(m.id,'years',yearsOf(t).map(y=>({v:y,l:y+'년'})),s.years)}</div>
         <div class="fld"><span class="lab">관리 방식</span>${seg(m.id,'care',caresOf(t,s.years).map(c=>({v:c,l:CARE[c]})),s.care)}</div>
@@ -623,6 +646,14 @@ function renderTabs(){
   document.getElementById('tabs').innerHTML = CATS.map(c=>`<button type="button" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.name}<span>${MODELS.filter(m=>m.cat===c.id).length}</span></button>`).join('');
 }
 function tags(t, m){ return t.fn.map(f=>`<span class="tag ${f==='온수'?'hot2':f==='얼음'?'ice':''}">${f}</span>`).join('') + (m.perk?`<span class="tag bonus">${m.perk}</span>`:''); }
+/* 색상 동그라미: 본사 색상값으로 칠하고, 누르면 그 색상 사진으로 바뀜 */
+function swatches(m, s){
+  const cs = (D.colors||{})[m.id] || []; if(cs.length < 2) return '';
+  const cur = Math.min(Number(s.color)||0, cs.length-1);
+  const light = h => { const n = parseInt(h.slice(1),16); return ((n>>16&255)*.299 + (n>>8&255)*.587 + (n&255)*.114) > 215; };
+  return `<div class="sw"><span class="swl">색상 <b>${cs[cur].n}</b></span><div class="swr" role="group" aria-label="${m.name} 색상">${cs.map((c,i)=>
+    `<button type="button" class="dot${light(c.h)?' lt':''}" style="--c:${c.h}" data-m="${m.id}" data-k="color" data-v="${i}" aria-pressed="${i===cur}" aria-label="${c.n}" title="${c.n}"></button>`).join('')}</div></div>`;
+}
 function seg(id,key,opts,cur){ return `<div class="seg" role="group">${opts.map(o=>`<button type="button" data-m="${id}" data-k="${key}" data-v="${o.v}" aria-pressed="${String(o.v)===String(cur)}">${o.l}</button>`).join('')}</div>`; }
 function renderList(){
   document.getElementById('list').innerHTML = MODELS.filter(m=>m.cat===cat).map(m=>{
@@ -633,7 +664,7 @@ function renderList(){
       : `<div class="price num"><span class="now plain">월 ${won(q.after)}</span></div><div class="after num">${q.years}년 약정 · ${q.care}</div>`;
     return `<article class="item${m.wide?' wide':''}" id="m-${m.id}"><div class="row">
       <div class="pic">${img(q.img,q.model)}${flag}</div>
-      <div class="info"><div class="code">코웨이 · ${q.code}</div><h3>${m.name}</h3><div class="tags">${tags(t,m)}</div>${priceHtml}
+      <div class="info"><div class="code">코웨이 · ${q.code}</div><h3>${m.name}</h3><div class="tags">${tags(t,m)}</div>${swatches(m,s)}${priceHtml}
         <button class="toggle" type="button" data-open="${m.id}" aria-expanded="${isOpen}">${isOpen?'조건 접기 ⌃':'약정 · 관리 바꿔보기 ⌄'}</button></div></div>
       ${isOpen?`<div class="panel">
         ${m.types.length>1?`<div class="fld"><span class="lab">기능</span>${seg(m.id,'type',m.types.map((x,i)=>({v:i,l:x.label})),s.type)}</div>`:''}
@@ -650,7 +681,7 @@ function renderDock(){
   const el = document.getElementById('dockPick');
   if(!picked){ el.innerHTML = `<b>12월 연말 특가 <span class="d num">${dday()}</span></b>전화·카톡·신청서 모두 무료 상담`; return; }
   const q = quote(byId(picked), state[picked]);
-  el.innerHTML = `<b>${q.model}</b><span class="num">${q.years}년 · ${q.care} · ${q.months?`처음 ${q.months}개월 `:''}월 ${won(q.promo)}</span>`;
+  el.innerHTML = `<b>${q.model}${q.color?' · '+q.color:''}</b><span class="num">${q.years}년 · ${q.care} · ${q.months?`처음 ${q.months}개월 `:''}월 ${won(q.promo)}</span>`;
 }
 function modelOptions(sel){ return `<option value="">관심 제품 (모르면 추천받기)</option>` + CATS.map(c=>`<optgroup label="${c.name}">${MODELS.filter(m=>m.cat===c.id).map(m=>`<option value="${m.id}" ${m.id===sel?'selected':''}>${m.name}</option>`).join('')}</optgroup>`).join(''); }
 function renderAll(){ renderTop3(); renderTabs(); renderList(); renderDock(); document.getElementById('lastD').textContent = dday(); }
@@ -661,7 +692,7 @@ let lastFocus = null;
 function chosenText(){
   if(!picked) return '<b>관심 제품</b> 선택하지 않으면 상담사가 추천해 드려요';
   const q = quote(byId(picked), state[picked]);
-  return `<b>${q.model}</b> (${q.code})<br>${q.years}년 약정 · ${q.care}<br>${q.months?`<span class="p">처음 ${q.months}개월 월 ${won(q.promo)}</span> · 이후 `:''}월 ${won(q.after)}`;
+  return `<b>${q.model}</b> (${q.code})<br>${q.color?`색상 ${q.color} · `:''}${q.years}년 약정 · ${q.care}<br>${q.months?`<span class="p">처음 ${q.months}개월 월 ${won(q.promo)}</span> · 이후 `:''}월 ${won(q.after)}`;
 }
 function openSheet(){
   lastFocus = document.activeElement;
@@ -699,7 +730,7 @@ async function submitLead(pre){
   const sel = document.getElementById(pre+'Model').value || null; if(sel!==picked){ picked = sel; renderDock(); }
   const q = picked ? quote(byId(picked), state[picked]) : null;
   const payload = { name, phone: tel, agreePrivacy: true, website: document.getElementById(pre+'Hp')?.value || '',
-    pick: picked ? { id: picked, type: state[picked].type, years: state[picked].years, care: state[picked].care } : null,
+    pick: picked ? { id: picked, type: state[picked].type, years: state[picked].years, care: state[picked].care, color: Number(state[picked].color)||0 } : null,
     from: pre==='q' ? '빠른 신청서' : '신청 창', source: SRC };
   const btn = document.querySelector(`#${pre==='q'?'quickForm':'sheetForm'} button[type=submit]`);
   sending = true; if(btn){ btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = '보내는 중…'; }
@@ -710,14 +741,14 @@ async function submitLead(pre){
   sending = false; if(btn){ btn.disabled = false; btn.textContent = btn.dataset.t; }
   if(res && res.ok){   // 실제 서버에 저장됨 → 완료 페이지 (전환 집계는 완료 페이지에서 한 번만)
     try { sessionStorage.setItem('lead', JSON.stringify({ name, phone: tel.replace(/^(\d{3})\d{3,4}(\d{4})$/,'$1-****-$2'),
-      model: q ? `${q.model} (${q.code})` : '', cond: q ? `${q.years}년 · ${q.care}` : '', price: q ? (q.months?`처음 ${q.months}개월 월 ${won(q.promo)} · 이후 월 ${won(q.after)}`:`월 ${won(q.after)}`) : '' })); } catch {}
+      model: q ? `${q.model} (${q.code})` : '', cond: q ? `${q.color?q.color+' · ':''}${q.years}년 · ${q.care}` : '', price: q ? (q.months?`처음 ${q.months}개월 월 ${won(q.promo)} · 이후 월 ${won(q.after)}`:`월 ${won(q.after)}`) : '' })); } catch {}
     try { sessionStorage.removeItem('lead_tracked'); } catch {}
     location.href = '/thanks'; return;
   }
   if(!res.demo){ err.textContent = res.error || '저장 중 문제가 생겼습니다. 전화(1833-8832)나 카카오톡으로 상담해 주세요.'; return; }
   /* 서버가 없는 시안 화면: 전송 대신 상담사에게 갈 내용을 미리 보여줌 */
   const lead = {'이름':name, '연락처':tel.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'),
-    '제품':q?`${q.model} (${q.code})`:'추천 요청', '약정 / 관리':q?`${q.years}년 / ${q.care}`:'-',
+    '제품':q?`${q.model} (${q.code})`:'추천 요청', '색상':q&&q.color?q.color:'-', '약정 / 관리':q?`${q.years}년 / ${q.care}`:'-',
     '할인 조건':q?(q.months?`${q.promoName} · 월 ${won(q.promo)}`:'약정할인가'):'-', '이후 월요금':q?won(q.after):'-',
     '요금 기준':D.basis+' 요금표', '신청 위치':payload.from, '유입 경로':channel()};
   if(sheet.hidden){ lastFocus = document.activeElement; sheet.hidden = false; document.body.style.overflow='hidden'; }
@@ -772,7 +803,7 @@ const CARDS = [
 let cardSel = 'shinhan', pcShowSelect = false;
 function renderCardChips(){
   document.getElementById('pcChips').innerHTML = CARDS.map(c=>`<button type="button" data-card="${c.id}" aria-pressed="${c.id===cardSel}">
-    <i><img src="img/card-${c.id}.png" alt="" loading="lazy"></i><span>${c.bank}</span><b class="num">최대 ${c.max/10000}만원</b></button>`).join('');
+    <i><img src="img/card-${c.id}.webp" alt="" loading="lazy"></i><span>${c.bank}</span><b class="num">최대 ${c.max/10000}만원</b></button>`).join('');
 }
 let countRaf = 0;
 function countTo(el, to){   // 숫자가 올라가는 효과 (끝나면 멈춤, 모션 줄이기면 바로 표시)
@@ -786,7 +817,7 @@ function countTo(el, to){   // 숫자가 올라가는 효과 (끝나면 멈춤, 
 function renderCard(flip){
   const c = CARDS.find(x=>x.id===cardSel), card = document.getElementById('pcCard');
   card.className = 'pc-card';
-  card.innerHTML = `<img src="img/card-${c.id}.png" alt="${c.name}">`;
+  card.innerHTML = `<img src="img/card-${c.id}.webp" alt="${c.name}">`;
   document.getElementById('pcName').textContent = c.name;
   if(flip){ void card.offsetWidth; card.classList.add('flip'); }   // 카드를 바꿀 때마다 뒤집히며 들어옴
   countTo(document.getElementById('pcMax'), c.max);

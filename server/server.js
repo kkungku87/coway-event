@@ -107,7 +107,7 @@ const FROM = ['빠른 신청서', '신청 창'];
 
 // 상담 표의 칸 쓰임 (하이오더용 표를 렌탈에 맞춰 씀)
 //   store=고객 이름 · region=카테고리 · biz_type=제품명 · tables_cnt=약정(년) · install_when=관리 방식
-//   products=모델코드·할인 조건 · est=할인 후(이후) 월요금 · src_from=신청 위치·요금표 기준
+//   products=모델코드·색상·할인 조건 · est=할인 후(이후) 월요금 · src_from=신청 위치·요금표 기준
 app.post('/api/leads', express.json({ limit: '10kb' }), async (req, res) => {
   const b = req.body || {}, ip = req.ip || '';
   if (str(b.website, 100)) return res.json({ ok: true });          // 스팸 봇 함정 칸: 조용히 무시
@@ -125,12 +125,12 @@ app.post('/api/leads', express.json({ limit: '10kb' }), async (req, res) => {
   const pk = b.pick && typeof b.pick === 'object' ? b.pick : null;
   if (pk) {
     m = PD.models.find(x => x.id === str(pk.id, 30)) || null;
-    if (m) q = PD.quote(m, { type: Number.parseInt(pk.type, 10) || 0, years: Number.parseInt(pk.years, 10), care: str(pk.care, 20) });
+    if (m) q = PD.quote(m, { type: Number.parseInt(pk.type, 10) || 0, years: Number.parseInt(pk.years, 10), care: str(pk.care, 20), color: Number.parseInt(pk.color, 10) || 0 });
     if (!q) m = null;                                               // 없는 조합이면 '추천 요청'으로 받음
   }
   const category = m ? CAT_NAME[m.cat] || '기타' : '추천 요청';
   const model = m ? m.name.slice(0, 30) : '상담사 추천';
-  const cond = q ? `${q.code} · ${q.months ? `${q.promoName} 월 ${q.promo.toLocaleString('ko-KR')}원` : '약정할인가'}`.slice(0, 200) : null;
+  const cond = q ? `${q.code}${q.color ? ` · ${q.color}` : ''} · ${q.months ? `${q.promoName} 월 ${q.promo.toLocaleString('ko-KR')}원` : '약정할인가'}`.slice(0, 200) : null;   // 모델코드 · 색상 · 할인 조건
   const srcFrom = `${FROM.includes(b.from) ? b.from : '신청서'} · ${PD.version} 요금표`;
   const s = b.source || {};
   try {
@@ -187,7 +187,9 @@ app.get('/manage', noStore, requireAdmin, ah(async (req, res) => {
 }));
 
 // ── 홈페이지 (정적 파일) ──
-app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], index: 'index.html', maxAge: '10m' }));
+// 사진(img/)은 7일 동안 브라우저에 저장해 재방문 시 다시 받지 않음. 요금 파일(data/) 등 나머지는 10분 (요금 변경이 빨리 반영되게)
+app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], index: 'index.html', maxAge: '10m',
+  setHeaders: (res, p) => { if (/[\\/]img[\\/]/.test(p)) res.set('Cache-Control', 'public, max-age=604800'); } }));
 app.use(async (req, res) => {
   try { res.status(404).type('html').send(await site.page('index')); }
   catch { if (!res.headersSent) res.status(404).sendFile(path.join(__dirname, 'public', 'index.html')); }
